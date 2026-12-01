@@ -9,6 +9,7 @@ exclude:
   - DECISIONS.md
   - DESIGN_AUDIT.md
   - DESIGN_SYSTEM.md
+  - DEVICE_CHECKLIST.md
   - PRD.md
   - QA_REPORT.md
   - QA_REPORT_BUILD5.md
