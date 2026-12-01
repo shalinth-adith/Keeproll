@@ -68,4 +68,4 @@ Docs: [PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Design syst
 
 ## App Store
 
-Listing copy, screenshot order and review notes: [`store/APP_STORE.md`](store/APP_STORE.md). Privacy policy and support pages are in [`docs/site/`](docs/site/) (served by GitHub Pages).
+Listing copy, screenshot order and review notes: [`store/APP_STORE.md`](store/APP_STORE.md). Privacy policy and support pages are [`docs/privacy.md`](docs/privacy.md) and [`docs/support.md`](docs/support.md) (served by GitHub Pages from `/docs`; `docs/_config.yml` keeps the internal docs unpublished).

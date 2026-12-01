@@ -1,0 +1,20 @@
+# GitHub Pages: branch main, folder /docs. Serves only the public pages below
+# (privacy, support, index) at https://shalinth-adith.github.io/Keeproll/<page>.
+title: Keeproll
+description: An iPhone storage cleaner that never deletes anything you haven't approved.
+theme: jekyll-theme-minimal
+# Internal project docs and screenshots stay in the repo but are not published.
+exclude:
+  - ARCHITECTURE.md
+  - DECISIONS.md
+  - DESIGN_AUDIT.md
+  - DESIGN_SYSTEM.md
+  - PRD.md
+  - QA_REPORT.md
+  - QA_REPORT_BUILD5.md
+  - RELEASE.md
+  - TEST_REPORT.md
+  - UX_REVIEW.md
+  - design-screenshots
+  - ux-review
+  - verification-screenshots

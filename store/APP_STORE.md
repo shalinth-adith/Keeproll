@@ -18,9 +18,9 @@ Everything App Store Connect asks for, ready to paste. Character limits in brack
 
 ## Promotional text [170]
 
-> Find similar photos, screenshots, large videos and duplicate contacts, then approve exactly what goes. Nothing leaves your iPhone. New: photos saved from chats, expired screenshots, Live Photos to stills.
+> Find similar photos, pocket shots, large videos and duplicate contacts, then approve exactly what goes. Nothing leaves your iPhone, and nothing is removed without you.
 
-(168 characters)
+(167 characters)
 
 ## Description [4000]
 
@@ -30,7 +30,9 @@ Everything App Store Connect asks for, ready to paste. Character limits in brack
 > • Similar photos and exact duplicates, with the sharpest shot marked Best
 > • Screenshots, old and new
 > • Blurry, out-of-focus photos
+> • Accidental shots: pocket photos, black frames and a finger over the lens
 > • Large videos, with one-tap HEVC compression that keeps the date and place
+> • Smart Trim: videos with long dark, silent stretches, saved as a shorter copy that keeps the rest exactly as it was
 > • Photos saved from chat apps like WhatsApp and Telegram, told apart from the ones you shot
 > • Expired screenshots: one-time codes, boarding passes, tickets, deliveries and coupons that are past their date
 > • Live Photos you can turn into stills to drop the motion clip
@@ -64,9 +66,9 @@ Everything App Store Connect asks for, ready to paste. Character limits in brack
 
 ## Keywords [100]
 
-> `storage,cleaner,duplicate,photos,similar,screenshot,video,compress,whatsapp,contacts,live photo,space`
+> `storage,cleaner,duplicate,photos,similar,screenshot,video,compress,whatsapp,contacts,live photo,trim`
 
-(99 characters; don't repeat words from the name or subtitle)
+(100 characters; don't repeat words from the name or subtitle)
 
 ## URLs
 
@@ -76,7 +78,7 @@ Everything App Store Connect asks for, ready to paste. Character limits in brack
 | Privacy policy URL | `https://shalinth-adith.github.io/Keeproll/privacy` |
 | Marketing URL (optional) | `https://github.com/shalinth-adith/Keeproll` |
 
-Both pages live in `docs/site/` in the repo; turn on GitHub Pages (Settings → Pages → branch `main`, folder `/docs`) and they're served at the paths above.
+Both pages are `docs/privacy.md` and `docs/support.md`. Turn on GitHub Pages (Settings → Pages → Deploy from a branch → `main`, folder `/docs`) and they're served at the paths above; `docs/_config.yml` keeps the internal docs out of the site.
 
 ## App Privacy (nutrition label)
 
@@ -93,16 +95,18 @@ Both pages live in `docs/site/` in the repo; turn on GitHub Pages (Settings → 
 
 ## Screenshots
 
-`store/screenshots/6.9/` holds the 1320 × 2868 set for the 6.9-inch slot (also accepted for 6.5-inch). Order:
+`store/screenshots/6.9/` holds the 1320 × 2868 set for the 6.9-inch slot (also accepted for 6.5-inch), captured 1 Dec 2026 on the iPhone 17 Pro Max simulator. Order:
 
 1. Home — "See what's filling your iPhone"
-2. Results — "Every suggestion, one tap to select"
-3. Similar photos — "The sharpest shot is kept for you"
-4. Saved from chats — "Know what came from WhatsApp"
-5. Expired screenshots — "Codes and passes past their date"
-6. Review — "Nothing goes until you say so"
-7. Live Photos — "Keep the still, drop the clip"
-8. Onboarding — "Private. On your iPhone only."
+2. Results — "Every suggestion, one tap"
+3. Similar photos — "The sharpest shot is kept"
+4. Accidental shots — "Pocket shots, found for you"
+5. Smart Trim — "Cut the dark parts of videos"
+6. Saved from chats — "Know what came from WhatsApp"
+7. Expired screenshots — "Codes and passes past their date"
+8. Review — "Nothing goes until you say so"
+9. Live Photos — "Keep the still, drop the clip"
+10. Onboarding — "Private. On your iPhone only."
 
 Raw captures are in `store/screenshots/raw/`; regenerate the framed set with `swift scripts/make_store_screenshots.swift`.
 

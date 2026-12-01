@@ -31,7 +31,8 @@ struct OnboardingView: View {
                     .padding(.top, Spacing.xs)
                     .padding(.bottom, Spacing.s)
                     .frame(maxWidth: .infinity)
-                    .keeprollBackground()
+                    // Plain canvas, not the screen background: its top glow drew a band here.
+                    .background(Color.keeproll.canvas)
             }
         }
         .animation(Motion.respecting(reduceMotion, Motion.standard), value: step)

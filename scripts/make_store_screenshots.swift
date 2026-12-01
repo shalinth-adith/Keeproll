@@ -1,5 +1,5 @@
 // Frames raw simulator captures (1320 × 2868) into App Store screenshots of the same
-// size: a caption on the warm canvas, the capture below with rounded corners.
+// size: a caption on the mint canvas, the capture below with rounded corners.
 // Usage: swift scripts/make_store_screenshots.swift [rawDir] [outDir]
 import CoreGraphics
 import CoreText
@@ -13,7 +13,7 @@ let outDir = URL(fileURLWithPath: args.count > 2 ? args[2] : "store/screenshots/
 try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
 
 let width = 1320, height = 2868
-let canvas = CGColor(red: 0xF6 / 255, green: 0xF5 / 255, blue: 0xF1 / 255, alpha: 1)
+let canvas = CGColor(red: 0xE9 / 255, green: 0xF3 / 255, blue: 0xEF / 255, alpha: 1) // app canvas token
 let ink = CGColor(red: 0x13 / 255, green: 0x18 / 255, blue: 0x1B / 255, alpha: 1)
 let inkSecondary = CGColor(red: 0x5B / 255, green: 0x67 / 255, blue: 0x70 / 255, alpha: 1)
 let accent = CGColor(red: 0x0B / 255, green: 0x7A / 255, blue: 0x6F / 255, alpha: 1)
@@ -23,6 +23,8 @@ let plan: [(String, String, String)] = [
     ("01-home.png", "See what's filling your iPhone", "One scan. Every category, on the device."),
     ("02-results.png", "Every suggestion, one tap", "Nothing is pre-selected. You choose."),
     ("03-similar.png", "The sharpest shot is kept", "Bursts and duplicates, with Best marked."),
+    ("09-accidental.png", "Pocket shots, found for you", "Black frames and a finger over the lens."),
+    ("10-trim.png", "Cut the dark parts of videos", "A trimmed copy first. The original goes to Review."),
     ("04-chats.png", "Know what came from WhatsApp", "Forwards told apart from your own photos."),
     ("05-expired.png", "Codes and passes past their date", "Read on your iPhone. Never stored."),
     ("06-review.png", "Nothing goes until you say so", "Review every item. Photos go to Recently Deleted."),
