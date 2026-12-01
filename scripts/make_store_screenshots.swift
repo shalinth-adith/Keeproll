@@ -20,7 +20,7 @@ let accent = CGColor(red: 0x0B / 255, green: 0x7A / 255, blue: 0x6F / 255, alpha
 
 // (raw file, headline, subline)
 let plan: [(String, String, String)] = [
-    ("01-home.png", "See what's filling your iPhone", "One scan. Every category, on the device."),
+    ("01-home.png", "No subscription. No ads.", "Every feature, free. Nothing leaves your iPhone."),
     ("02-results.png", "Every suggestion, one tap", "Nothing is pre-selected. You choose."),
     ("03-similar.png", "The sharpest shot is kept", "Bursts and duplicates, with Best marked."),
     ("09-accidental.png", "Pocket shots, found for you", "Black frames and a finger over the lens."),

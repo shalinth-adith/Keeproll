@@ -7,7 +7,7 @@ Everything App Store Connect asks for, ready to paste. Character limits in brack
 | Field | Value |
 |---|---|
 | Name [30] | `Keeproll` |
-| Subtitle [30] | `Photo & storage cleaner` (23) |
+| Subtitle [30] | `Cleans only what you approve` (28). No price words here: guideline 2.3.7 rejects pricing in the name, subtitle and keywords. |
 | Bundle ID | `me.adithyan.shalinth.Sift` (unchanged; invisible to users) |
 | SKU | `keeproll-ios-1` |
 | Primary category | Utilities |
@@ -18,13 +18,18 @@ Everything App Store Connect asks for, ready to paste. Character limits in brack
 
 ## Promotional text [170]
 
-> Find similar photos, pocket shots, large videos and duplicate contacts, then approve exactly what goes. Nothing leaves your iPhone, and nothing is removed without you.
+> Free, with no subscription and no ads. Find similar photos, pocket shots and large videos, then approve exactly what goes. Nothing leaves your iPhone.
 
-(167 characters)
+(150 characters)
 
 ## Description [4000]
 
-> Keeproll finds what's quietly filling your iPhone and lets you decide what goes. Nothing is deleted until you approve it on a Review screen, and nothing ever leaves your phone.
+> Free. No subscription, no ads, no trial that turns into a weekly charge. Keeproll finds what's quietly filling your iPhone and lets you decide what goes: nothing is deleted until you approve it on a Review screen, and nothing ever leaves your phone.
+>
+> **Free, for real**
+> • Every feature works without paying. There is nothing to unlock.
+> • No subscription, no ads, no account.
+> • No "your phone is full" warnings to rush you into buying.
 >
 > **What it finds**
 > • Similar photos and exact duplicates, with the sharpest shot marked Best
@@ -66,9 +71,9 @@ Everything App Store Connect asks for, ready to paste. Character limits in brack
 
 ## Keywords [100]
 
-> `storage,cleaner,duplicate,photos,similar,screenshot,video,compress,whatsapp,contacts,live photo,trim`
+> `storage,duplicate,photos,similar,screenshot,video,compress,whatsapp,contacts,live photo,trim,space`
 
-(100 characters; don't repeat words from the name or subtitle)
+(98 characters; don't repeat words from the name or subtitle, and no price words such as "free")
 
 ## URLs
 
@@ -97,7 +102,7 @@ Both pages are `docs/privacy.md` and `docs/support.md`. Turn on GitHub Pages (Se
 
 `store/screenshots/6.9/` holds the 1320 × 2868 set for the 6.9-inch slot (also accepted for 6.5-inch), captured 1 Dec 2026 on the iPhone 17 Pro Max simulator. Order:
 
-1. Home — "See what's filling your iPhone"
+1. Home — "No subscription. No ads."
 2. Results — "Every suggestion, one tap"
 3. Similar photos — "The sharpest shot is kept"
 4. Accidental shots — "Pocket shots, found for you"
