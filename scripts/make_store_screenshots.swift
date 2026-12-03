@@ -50,7 +50,7 @@ for (index, (file, headline, subline)) in plan.enumerated() {
     guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
           let shot = CGImageSourceCreateImageAtIndex(source, 0, nil) else { print("missing \(file)"); continue }
     let ctx = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
-                        space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                        space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)! // App Store Connect rejects alpha
     ctx.setFillColor(canvas)
     ctx.fill(CGRect(x: 0, y: 0, width: width, height: height))
 

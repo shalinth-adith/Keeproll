@@ -1,27 +1,27 @@
 # Verification Report
-**Feature**: Project-wide (UI/UX review fixes, docs/UX_REVIEW.md)
-**Date**: 2026-10-20
+**Feature**: Project-wide (pre-submission test)
+**Date**: 2026-12-03
 **Mode**: MVP
 **Status**: PASSED WITH WARNINGS
 
 ## Pipeline Results
 | Step | Status | Details |
 |------|--------|---------|
-| Build | PASS | Debug (iPhone 17 Pro simulator) and Release (`generic/platform=iOS`, no signing): zero errors, zero warnings |
+| Build | PASS | Debug (iPhone 17 simulator) and Release (`generic/platform=iOS`, no signing): zero errors, zero warnings |
 | Type Safety | PASS | Swift 6 strict concurrency, checked by the compiler during build |
 | Lint | WARN | SwiftLint not installed; not run |
-| Tests | PASS | Swift Testing: 144 tests in 26 suites passed (iPhone 17 Pro Max simulator) |
+| Tests | PASS | Swift Testing: 149 tests in 27 suites passed (iOS 26; the 144 from before the fixes also passed on iOS 27) |
 | Database (RLS) | SKIP | No backend; on-device only |
 | Auth Middleware | SKIP | No login or network (CLAUDE.md §5) |
 | Privacy gates | PASS | No network APIs; deletion APIs only in their services; no `CNContactNoteKey` |
-| Visual Smoke Test | PASS | Simulator walk of every changed screen in light, dark and AX5; after-screenshots in `docs/ux-review/after/` |
+| Visual Smoke Test | PASS | Simulator walk on iPhone 17 (iOS 27), iPhone SE (iOS 26) and iPad Air (iOS 26.4): onboarding, all 11 categories, trim, convert, compress, delete and cancel, contact merge, event removal, vault, swipe, settings, dark, AX5, Tamil welcome, all permissions denied |
 | Placeholder Safety | PASS | `PLACEHOLDER_` appears only in `Services/Calendar/CalendarSeedFixtures.swift`, wrapped in `#if DEBUG`; no lorem ipsum, fake names or `[DEV]` markers. (`placeholder-check.sh` looks for src/lib/app/Sources only, so this was run by hand on `Keeproll/`.) |
 
 ## Failures
 None.
 
 ## Screenshots
-`docs/ux-review/after/` (20 captures), referenced from the fix-status table in `docs/UX_REVIEW.md`.
+`docs/verification-screenshots/2026-12-03/`
 
 ## Commands
 ```bash
@@ -32,4 +32,6 @@ xcodebuild -project Keeproll.xcodeproj -scheme Keeproll -configuration Release -
 
 ## Recommendations
 - Install SwiftLint if a lint pass is wanted.
-- Real-device pass before build 5 (see `.claude-progress.md`).
+- Not covered: a real iPhone (scan speed, heat, iCloud-only photos, accuracy on real photos) and limited Photos access.
+- A command-line signed archive failed: the development profile predates the current certificate. Archive from Xcode with the account signed in.
+- Retake store screenshot 03: it shows the old grouping of plain photos.

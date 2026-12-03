@@ -90,6 +90,7 @@ struct HomeView: View {
                                           action: @escaping () -> Void, @ViewBuilder label: () -> Label) -> some View {
         Button(action: action) {
             label()
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge) // the disc is a fixed size
                 .frame(width: Layout.minTouchTarget, height: Layout.minTouchTarget)
                 .background(Color.keeproll.surface, in: Circle())
                 .shadow(color: Elevation.cardColor, radius: 8, y: 3)
@@ -171,7 +172,9 @@ struct HomeView: View {
     // MARK: Stats
 
     private var stats: some View {
-        HStack(spacing: Spacing.s) {
+        // Half a screen is too narrow for accessibility text: words broke mid-letter.
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: Spacing.s)) : AnyLayout(HStackLayout(spacing: Spacing.s))
+        return layout {
             StatTile(symbol: "leaf.fill", tint: Color.keeproll.success, label: Text("Freed so far"),
                      value: Text(vm.settings.lifetimeBytesFreed > 0 ? ByteFormatter.string(vm.settings.lifetimeBytesFreed) : "—"))
             StatTile(symbol: "clock.fill", tint: Color.keeproll.catContacts, label: Text("Last scan"),
@@ -255,7 +258,7 @@ struct HomeView: View {
     private var lockedBanner: some View {
         InlineBanner(style: .warning, systemImage: "lock",
                      message: Text("Keeproll needs access to your photos to find what's taking space. Nothing leaves your iPhone.")) {
-            SecondaryButton(title: vm.photosPermission == .notDetermined ? "Allow access" : "Open Settings") {
+            SecondaryButton(title: vm.photosPermission == .notDetermined ? "Continue" : "Open Settings") {
                 Task { await vm.requestPhotosAccess() }
             }
         }
@@ -277,7 +280,8 @@ struct ForecastCard: View {
                 Image(systemName: symbol)
                     .font(Font.keeproll.headline)
                     .foregroundStyle(tint)
-                    .frame(width: 36, height: 36)
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge) // the disc is a fixed size
+                .frame(width: 36, height: 36)
                     .background(tint.opacity(0.14), in: Circle())
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
@@ -380,6 +384,7 @@ struct StatTile: View {
             Image(systemName: symbol)
                 .font(Font.keeproll.headline)
                 .foregroundStyle(tint)
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge) // the disc is a fixed size
                 .frame(width: 36, height: 36)
                 .background(tint.opacity(0.14), in: Circle())
                 .accessibilityHidden(true)

@@ -301,3 +301,8 @@ T.update({
  "No events": "நிகழ்வுகள் இல்லை",
  "See all %lld": "எல்லா %lld-ஐயும் பார்",
 })
+
+T.update({
+ "Privacy policy": "தனியுரிமைக் கொள்கை",
+ "Support": "உதவி",
+})

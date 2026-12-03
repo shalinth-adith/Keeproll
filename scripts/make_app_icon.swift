@@ -61,8 +61,10 @@ func drawMark(_ ctx: CGContext, ink: CGColor, inkMid: CGColor, inkBack: CGColor,
 }
 
 func render(_ name: String, draw: (CGContext) -> Void) {
+    // App Store uploads reject an alpha channel; only the tinted icon needs one.
+    let alpha: CGImageAlphaInfo = name == "icon-tinted.png" ? .premultipliedLast : .noneSkipLast
     let ctx = CGContext(data: nil, width: Int(S), height: Int(S), bitsPerComponent: 8, bytesPerRow: 0,
-                        space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                        space: space, bitmapInfo: alpha.rawValue)!
     draw(ctx)
     let url = outDir.appendingPathComponent(name)
     let dest = CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil)!

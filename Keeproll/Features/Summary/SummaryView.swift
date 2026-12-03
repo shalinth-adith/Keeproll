@@ -120,7 +120,9 @@ struct SummaryView: View {
                 PrimaryButton(title: "Done", action: onDone)
             }
             .padding(.horizontal, Spacing.m)
+            .padding(.top, Spacing.s)
             .padding(.bottom, Spacing.xs)
+            .background(Color.keeproll.canvas.opacity(0.97)) // as on Review: the list scrolls behind
         }
         .navigationTitle("All done")
         .navigationBarTitleDisplayMode(.inline)

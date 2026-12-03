@@ -1017,54 +1017,6 @@
         }
       }
     },
-    "Allow": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अनुमति दें"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "அனுமதி"
-          }
-        }
-      }
-    },
-    "Allow access": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "एक्सेस दें"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "அணுகல் அனுமதி"
-          }
-        }
-      }
-    },
-    "Allow all": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सभी को अनुमति दें"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "அனைத்தையும் அனுமதி"
-          }
-        }
-      }
-    },
     "Allowed": {
       "localizations": {
         "hi": {
@@ -5412,6 +5364,22 @@
         }
       }
     },
+    "Privacy policy": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गोपनीयता नीति"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "தனியுரிமைக் கொள்கை"
+          }
+        }
+      }
+    },
     "Private Vault": {
       "localizations": {
         "hi": {
@@ -6598,6 +6566,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "சேமிப்பக முன்னறிவிப்பு"
+          }
+        }
+      }
+    },
+    "Support": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सहायता"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உதவி"
           }
         }
       }

@@ -121,7 +121,7 @@ nonisolated final class SimilarityEngine: SimilarityScanning {
                     grouper.add(features)
                     sharpnessByID[features.id] = features.sharpness
                     let item = items[entry.index]
-                    if features.sharpness < config.blurThreshold, !item.isFavorite { blurry.append(item) }
+                    if features.isBlurry(config) { blurry.append(item) }
                     // Accidental Shots come free from the same thumbnail (bonus).
                     if let exposure = features.exposure,
                        let reason = AccidentalShotEngine.verdict(stats: exposure, sharpness: features.sharpness, isFavorite: item.isFavorite) {

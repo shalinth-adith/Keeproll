@@ -11,6 +11,25 @@ nonisolated struct AssetFeatures: Sendable {
     let pixelCount: Int
     /// Brightness statistics for Accidental Shots; nil if the thumbnail wasn't readable.
     var exposure: ExposureStats? = nil
+
+    /// Out of focus: soft edges in a photo that has enough contrast to show edges at all.
+    func isBlurry(_ config: SimilarityConfig) -> Bool {
+        guard !isFavorite, sharpness < config.blurThreshold else { return false }
+        if let exposure, exposure.standardDeviation < config.plainDeviation { return false }
+        return true
+    }
+
+    /// A second opinion on a dHash match. The hash only sees left-to-right brightness
+    /// steps, so a night sky, a pocket shot and a clear blue sky all hash to about zero.
+    /// A real copy also has about the same brightness (a light edit is fine), contrast and
+    /// colourfulness.
+    func looksLikeCopy(of other: AssetFeatures, _ config: SimilarityConfig) -> Bool {
+        guard let a = exposure, let b = other.exposure else { return true }
+        guard min(a.standardDeviation, b.standardDeviation) >= config.plainDeviation else { return false }
+        func close(_ x: UInt8, _ y: UInt8, _ limit: Int) -> Bool { abs(Int(x) - Int(y)) <= limit }
+        return close(a.mean, b.mean, 14) && close(a.standardDeviation, b.standardDeviation, 8)
+            && close(a.saturation, b.saturation, 10)
+    }
 }
 
 /// Builds similar-photo groups incrementally from features fed in date order
@@ -66,7 +85,8 @@ nonisolated final class SimilarityGrouper {
         anchor[index] = index
 
         // 1. Exact / re-saved duplicates, anywhere in the library.
-        for other in hashIndex.matches(for: feature.dHash, maxDistance: config.duplicateHashDistance) where other != index {
+        for other in hashIndex.matches(for: feature.dHash, maxDistance: config.duplicateHashDistance)
+            where other != index && feature.looksLikeCopy(of: features[other], config) {
             join(index, other, similarEdge: false)
         }
 
@@ -128,6 +148,7 @@ nonisolated final class SimilarityGrouper {
         }
         // A 64-bit hash is too coarse to loosen: the anchor check stays strict (QA M6).
         return ImageAnalysis.hamming(features[a].dHash, features[b].dHash) <= config.fallbackHashDistance
+            && features[a].looksLikeCopy(of: features[b], config)
     }
 
     private func join(_ a: Int, _ b: Int, similarEdge: Bool) {
@@ -144,6 +165,7 @@ nonisolated final class SimilarityGrouper {
             let anchorsMatch = similarEdge
                 ? areSimilar(anchorA, anchorB, slack: config.anchorSlack)
                 : ImageAnalysis.hamming(features[anchorA].dHash, features[anchorB].dHash) <= config.duplicateHashDistance + 2
+                    && features[anchorA].looksLikeCopy(of: features[anchorB], config)
             guard anchorsMatch else { return }
         }
 

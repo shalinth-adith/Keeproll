@@ -167,7 +167,7 @@ struct DashboardView: View {
                      message: Text("Keeproll can only see the photos you chose. Anything outside that selection won't be scanned.")) {
             HStack(spacing: Spacing.xs) {
                 SecondaryButton(title: "Add photos", systemImage: "plus") { Task { await vm.addMorePhotos() } }
-                SecondaryButton(title: "Allow all") { SystemActions.openSettings() }
+                SecondaryButton(title: "Open Settings") { SystemActions.openSettings() }
             }
         }
     }
@@ -175,7 +175,7 @@ struct DashboardView: View {
     private var lockedBanner: some View {
         InlineBanner(style: .warning, systemImage: "lock",
                      message: Text("Keeproll needs access to your photos to find what's taking space. Nothing leaves your iPhone.")) {
-            SecondaryButton(title: vm.photosPermission == .notDetermined ? "Allow access" : "Open Settings") {
+            SecondaryButton(title: vm.photosPermission == .notDetermined ? "Continue" : "Open Settings") {
                 Task { await vm.requestPhotosAccess() }
             }
         }

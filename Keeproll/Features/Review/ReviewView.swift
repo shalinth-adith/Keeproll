@@ -149,7 +149,8 @@ struct ReviewView: View {
                         Button { withAnimation(Motion.standard) { vm.remove(item) } } label: {
                             Image(systemName: "minus.circle.fill")
                                 .symbolRenderingMode(.palette)
-                                .foregroundStyle(Color.keeproll.inkTertiary)
+                                // Palette needs both colours: with one, the minus vanishes into the disc.
+                                .foregroundStyle(.white, Color.keeproll.inkSecondary)
                                 .font(.title3)
                                 .frame(width: Layout.minTouchTarget, height: Layout.minTouchTarget)
                         }

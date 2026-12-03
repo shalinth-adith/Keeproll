@@ -157,3 +157,10 @@ A least-squares trend over at most 30 daily samples, never fewer than three dist
 - **Red stays on the final Review button only.** Smart Trim's cut part is neutral grey; the backup trash in Settings is secondary ink (its confirmation dialog stays destructive).
 - **The vault doesn't prompt on first open**; it waits for Unlock until it has been unlocked once.
 - Dark mode uses its own deep-teal hero (`heroTop`/`heroBottom`) instead of the bright mint accent.
+
+### Amendment — 2026-12-03 (pre-submission test)
+- **Pre-permission screens have one button, "Continue".** Apple's guidelines (HIG › Privacy, all permission types) forbid "Allow" wording and any skip or close action before a system prompt. "Allow all", the per-row "Allow" and "Not now" are gone; declining a system prompt still enters the app. Supersedes the "Not now" part of FR-PERM-3.
+- **Onboarding buttons are pinned outside the scroll view.** They were cut off on iPhone 17, iPhone SE and iPad.
+- **Plain photos (luma deviation < 12) are never blurry and never library-wide copies.** A clear sky, a wall and a pocket shot have no edges and all dHash to about zero, so they were suggested as "out of focus" and as copies of each other, and both feed "Select recommended". A dHash match now also needs similar brightness, contrast and colourfulness (cached `ExposureStats`). Cost: an exact copy of a plain photo is no longer found. Thresholds come from fixtures; check on the real library.
+- **The Review bar is attached to each page, not around the navigation stack**, so a page's own bottom button stacks above it (Live Photos' Convert was hidden behind it).
+- **Settings › About links to the privacy policy and support pages** (App Review 5.1.1(i)). They open in Safari; the app still makes no requests.

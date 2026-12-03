@@ -55,7 +55,7 @@ IDs are stable. Reference them in commits, tests and tasks (for example, `FR-SIM
 ### 5.1 Onboarding & permissions (`FR-PERM`)
 - **FR-PERM-1** On first launch, show a short welcome with the privacy promise (“Everything stays on your iPhone. Nothing is uploaded.”) before any system prompt.
 - **FR-PERM-2** Show a **pre-permission primer** for Photos that explains the reason, then trigger the system prompt (`PHPhotoLibrary.requestAuthorization(for: .readWrite)`).
-- **FR-PERM-3** Contacts primer: same pattern, but skippable (“Not now”). The app is fully usable without Contacts.
+- **FR-PERM-3** Contacts primer: same pattern. Declining the system prompt is the way to skip it (Apple allows no skip button on a pre-prompt screen; see DECISIONS 2026-12-03). The app is fully usable without Contacts.
 - **FR-PERM-4 Denied:** the affected category card shows a locked state with an explanation and an **Open Settings** button (`UIApplication.openSettingsURLString`). Other categories keep working. Returning from Settings re-checks status (scenePhase `.active`).
 - **FR-PERM-5 Limited Photos access:** scan only the accessible assets. Show a persistent, dismissible banner: “Keeproll can see N photos you chose.” with **Add more photos** (`presentLimitedLibraryPicker`) and **Allow full access** (Settings). Set `PHPhotoLibraryPreventAutomaticLimitedAccessAlert = YES`.
 - **FR-PERM-6 Limited Contacts access (iOS 18+):** treat it like limited Photos. Deduplicate within the visible set and explain that duplicates outside the selection can't be found.

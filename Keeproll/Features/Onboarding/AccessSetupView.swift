@@ -1,9 +1,10 @@
 import Observation
 import SwiftUI
 
-/// Onboarding page 2: every permission in one place. "Allow all" walks through the
-/// three system prompts in order; each row can also be allowed on its own. Nothing here
-/// blocks the user: "Not now" still enters the app (FR-PERM-1…3).
+/// Onboarding page 2: what Keeproll asks for and why. One button, "Continue", walks
+/// through the three system prompts in order. Apple's guidelines for screens shown before
+/// a system prompt allow a single button that opens it: never "Allow", never a way to skip
+/// (HIG › Privacy). Declining a prompt still enters the app (FR-PERM-1…3).
 @Observable
 final class AccessSetupViewModel {
     enum Item: CaseIterable, Identifiable {
@@ -26,7 +27,6 @@ final class AccessSetupViewModel {
 
     /// Every prompt has been answered one way or another.
     var allDecided: Bool { Item.allCases.allSatisfy { state($0) != .notDetermined } }
-    var anyGranted: Bool { Item.allCases.contains { state($0).canRead } }
 
     func request(_ item: Item) async {
         guard state(item) == .notDetermined else { SystemActions.openSettings(); return }
@@ -55,8 +55,8 @@ struct AccessSetupPage: View {
     @State private var available: CGFloat = 0
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    /// The illustration needs roughly this much height on top of the rows and buttons.
-    private static let heroMinHeight: CGFloat = 740
+    /// Height the illustration, text and rows need together, without the pinned button.
+    private static let heroMinHeight: CGFloat = 620
     let onFinish: () -> Void
 
     init(scanStore: ScanStore, onFinish: @escaping () -> Void) {
@@ -68,12 +68,31 @@ struct AccessSetupPage: View {
         // Small phones drop the illustration; very large text scrolls (QA L1). The scroll
         // view only moves when the content is taller than the screen.
         let showsHero = available >= Self.heroMinHeight && !typeSize.isAccessibilitySize
-        ScrollView(showsIndicators: false) {
-            content(showsHero: showsHero)
-                .frame(minHeight: available)
+        // The button sits outside the scroll view, so no phone or text size can cut it off.
+        VStack(spacing: 0) {
+            ScrollView(showsIndicators: false) {
+                content(showsHero: showsHero)
+                    .frame(minHeight: available)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { available = $0 }
+            footer
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { available = $0 }
+        .animation(Motion.standard, value: vm.allDecided)
+    }
+
+    @ViewBuilder private var footer: some View {
+        Group {
+            if vm.allDecided {
+                PrimaryButton(title: "Start using Keeproll", systemImage: "arrow.right", action: onFinish)
+            } else {
+                PrimaryButton(title: "Continue", isLoading: vm.requesting != nil) {
+                    Task { await vm.requestAll() }
+                }
+            }
+        }
+        .padding(.horizontal, Spacing.xl)
+        .padding(.vertical, Spacing.s)
     }
 
     private func content(showsHero: Bool) -> some View {
@@ -102,23 +121,8 @@ struct AccessSetupPage: View {
             }
             .card()
             Spacer(minLength: 0)
-            VStack(spacing: Spacing.s) {
-                if vm.allDecided {
-                    PrimaryButton(title: "Start using Keeproll", systemImage: "arrow.right", action: onFinish)
-                } else {
-                    PrimaryButton(title: "Allow all", systemImage: "checkmark.shield", isLoading: vm.requesting != nil) {
-                        Task { await vm.requestAll() }
-                    }
-                    Button("Not now", action: onFinish)
-                        .font(Font.keeproll.headline)
-                        .foregroundStyle(Color.keeproll.inkSecondary)
-                        .frame(minHeight: Layout.minTouchTarget)
-                }
-            }
         }
         .padding(.horizontal, Spacing.xl)
-        .padding(.bottom, Spacing.l)
-        .animation(Motion.standard, value: vm.allDecided)
     }
 
     private func row(_ item: AccessSetupViewModel.Item) -> some View {
@@ -151,12 +155,7 @@ struct AccessSetupPage: View {
                 .foregroundStyle(Color.keeproll.success)
                 .accessibilityLabel(Text("Allowed"))
         } else if state == .notDetermined {
-            Button("Allow") { Task { await vm.request(item) } }
-                .font(Font.keeproll.caption.weight(.semibold))
-                .foregroundStyle(Color.keeproll.accent)
-                .padding(.horizontal, Spacing.s).padding(.vertical, Spacing.xs)
-                .background(Color.keeproll.accentSoft, in: Capsule())
-                .buttonStyle(.plain)
+            EmptyView() // "Continue" asks for all three in turn.
         } else {
             Button("Settings") { SystemActions.openSettings() }
                 .font(Font.keeproll.caption.weight(.semibold))

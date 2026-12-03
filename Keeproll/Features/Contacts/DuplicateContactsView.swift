@@ -59,7 +59,7 @@ struct DuplicateContactsView: View {
     private var locked: some View {
         EmptyState(systemImage: "lock", title: Text("Contacts access needed"),
                    message: Text("Keeproll checks contacts on this iPhone for duplicates. Nothing is uploaded.")) {
-            PrimaryButton(title: vm.permission == .notDetermined ? "Allow access" : "Open Settings") {
+            PrimaryButton(title: vm.permission == .notDetermined ? "Continue" : "Open Settings") {
                 Task { await vm.requestAccess() }
             }
             .padding(.top, Spacing.s)

@@ -110,12 +110,36 @@ struct PermissionPrimer: View {
     let reasons: [Text]
     let allowTitle: LocalizedStringKey
     let onAllow: () -> Void
-    var onSkip: (() -> Void)?
+
+    /// Height the page has to work with, without the pinned button.
+    @State private var available: CGFloat = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// The full illustration needs roughly this much on top of the text. An iPhone SE, or an
+    /// iPhone app's window on iPad, is shorter and gets the small logo instead.
+    private static let heroMinHeight: CGFloat = 600
 
     var body: some View {
+        // The button sits outside the scroll view, so no phone or text size can cut it off.
+        VStack(spacing: 0) {
+            ScrollView(showsIndicators: false) {
+                content.frame(minHeight: available)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { available = $0 }
+            PrimaryButton(title: allowTitle, action: onAllow)
+                .padding(.horizontal, Spacing.xl)
+                .padding(.vertical, Spacing.s)
+        }
+    }
+
+    private var content: some View {
         VStack(spacing: Spacing.xl) {
-            Spacer()
-            heroView
+            Spacer(minLength: 0)
+            if available >= Self.heroMinHeight && !typeSize.isAccessibilitySize {
+                heroView
+            } else {
+                KeeprollMarkTile(size: 72)
+            }
             title
                 .font(.system(.largeTitle, design: .rounded, weight: .bold))
                 .foregroundStyle(Color.keeproll.inkPrimary)
@@ -139,19 +163,9 @@ struct PermissionPrimer: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .card()
-            Spacer()
-            VStack(spacing: Spacing.s) {
-                PrimaryButton(title: allowTitle, action: onAllow)
-                if let onSkip {
-                    Button("Not now", action: onSkip)
-                        .font(Font.keeproll.headline)
-                        .foregroundStyle(Color.keeproll.inkSecondary)
-                        .frame(minHeight: Layout.minTouchTarget)
-                }
-            }
+            Spacer(minLength: 0)
         }
         .padding(.horizontal, Spacing.xl)
-        .padding(.bottom, Spacing.l)
     }
 
     @ViewBuilder private var heroView: some View {

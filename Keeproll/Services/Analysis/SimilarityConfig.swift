@@ -27,6 +27,10 @@ nonisolated struct SimilarityConfig: Sendable {
     /// photo is suggested as blurry. Fixtures: blurred 0.10–0.14, sharp ≥ 0.25. To be
     /// re-calibrated from owner labels on device (test report F4).
     var blurThreshold: Float = 0.18
+    /// Luma deviation below which a photo is too plain to judge: a clear sky, a wall or a
+    /// colour swatch has no edges to be sharp *or* blurred, and dHashes to almost nothing.
+    /// Fixtures: plain 0–8, blurred photos 49–59.
+    var plainDeviation: UInt8 = 12
     /// Thumbnail edge used for every per-photo computation.
     var thumbnailSide: CGFloat = 256
 

@@ -96,7 +96,7 @@ Both pages are `docs/privacy.md` and `docs/support.md`. Turn on GitHub Pages (Se
 
 ## App Review notes
 
-> Keeproll is fully on-device: no login, no server. To test, grant Photos, Contacts and Calendar access on the "Set up access" page. The Review screen is the only place deletion happens, and iOS shows its own confirmation. Nothing is deleted without that confirmation. Contacts and calendar changes write a backup file first (shared from the Summary screen).
+> Keeproll is fully on-device: no login, no server. To test, grant Photos, Contacts and Calendar access on the "Set up access" page. The Review screen is the only place deletion happens. For photos and videos iOS then shows its own confirmation, and they go to Recently Deleted. The privacy policy is linked in Settings › About. Contacts and calendar changes write a backup file first (shared from the Summary screen).
 
 ## Screenshots
 

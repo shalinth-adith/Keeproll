@@ -206,7 +206,7 @@ struct CalendarCleanupView: View {
     private var locked: some View {
         EmptyState(systemImage: "calendar.badge.exclamationmark", title: Text("Calendar access needed"),
                    message: Text("Keeproll looks for duplicate events and events over a year old. Nothing is uploaded, and nothing is removed until you confirm on Review.")) {
-            PrimaryButton(title: vm.permission == .notDetermined ? "Allow access" : "Open Settings") {
+            PrimaryButton(title: vm.permission == .notDetermined ? "Continue" : "Open Settings") {
                 Task { await vm.requestAccess() }
             }
             .padding(.top, Spacing.s)

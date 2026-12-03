@@ -303,3 +303,8 @@ T.update({
  "No events": "कोई इवेंट नहीं",
  "See all %lld": "सभी %lld देखें",
 })
+
+T.update({
+ "Privacy policy": "गोपनीयता नीति",
+ "Support": "सहायता",
+})

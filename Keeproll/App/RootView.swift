@@ -23,26 +23,30 @@ struct RootView: View {
             if env.settings.hasCompletedOnboarding {
                 NavigationStack(path: $router.path) {
                     HomeView(env: env)
+                        .selectionBar(env)
                         .navigationDestination(for: Route.self) { route in
-                            switch route {
-                            case .dashboard: DashboardView(env: env)
-                            case .settings: SettingsView(env: env)
-                            case .similar: SimilarPhotosView(env: env)
-                            case .screenshots: ScreenshotsView(env: env)
-                            case .blurry: BlurryPhotosView(env: env)
-                            case .accidental: AccidentalShotsView(env: env)
-                            case .trims: SmartTrimView(env: env)
-                            case .videos: LargeVideosView(env: env)
-                            case .chats: ChatSavedView(env: env)
-                            case .expired: ExpiredScreenshotsView(env: env)
-                            case .livePhotos: LivePhotosView(env: env)
-                            case .contacts: DuplicateContactsView(env: env)
-                            case .calendar: CalendarCleanupView(env: env)
-                            case .vault: VaultView(env: env)
-                            case .swipe: SwipeView(env: env)
-                            case .calibration: CalibrationScreen(env: env)
-                            case .compare(let groupID, let startID): CompareView(env: env, groupID: groupID, startID: startID)
+                            Group {
+                                switch route {
+                                case .dashboard: DashboardView(env: env)
+                                case .settings: SettingsView(env: env)
+                                case .similar: SimilarPhotosView(env: env)
+                                case .screenshots: ScreenshotsView(env: env)
+                                case .blurry: BlurryPhotosView(env: env)
+                                case .accidental: AccidentalShotsView(env: env)
+                                case .trims: SmartTrimView(env: env)
+                                case .videos: LargeVideosView(env: env)
+                                case .chats: ChatSavedView(env: env)
+                                case .expired: ExpiredScreenshotsView(env: env)
+                                case .livePhotos: LivePhotosView(env: env)
+                                case .contacts: DuplicateContactsView(env: env)
+                                case .calendar: CalendarCleanupView(env: env)
+                                case .vault: VaultView(env: env)
+                                case .swipe: SwipeView(env: env)
+                                case .calibration: CalibrationScreen(env: env)
+                                case .compare(let groupID, let startID): CompareView(env: env, groupID: groupID, startID: startID)
+                                }
                             }
+                            .selectionBar(env)
                         }
                 }
                 // A rescan can change contact groups; queued changes that no longer
@@ -52,11 +56,6 @@ struct RootView: View {
                 }
                 .onChange(of: env.scanStore.calendarLoadCount) { _, _ in
                     env.cart.pruneCalendar(to: env.scanStore.calendar.value)
-                }
-                .safeAreaInset(edge: .bottom) {
-                    if !router.hidesSelectionBar {
-                        SelectionBar(cart: env.cart) { router.presentReview() }
-                    }
                 }
                 .sheet(isPresented: $showWhatsNew) {
             WhatsNewSheet(items: WhatsNew.items()) {
@@ -99,6 +98,19 @@ struct RootView: View {
                 await LivePhotoSeedFixtures.seedIfRequested()
             }
             #endif
+        }
+    }
+}
+
+private extension View {
+    /// The sticky Review bar, attached to each page rather than around the navigation stack.
+    /// A stack doesn't pass an outer inset on to its pages, so a page's own bottom button
+    /// ("Convert…" on Live Photos) used to sit underneath the bar, unreachable.
+    func selectionBar(_ env: AppEnvironment) -> some View {
+        safeAreaInset(edge: .bottom) {
+            if !env.router.hidesSelectionBar {
+                SelectionBar(cart: env.cart) { env.router.presentReview() }
+            }
         }
     }
 }

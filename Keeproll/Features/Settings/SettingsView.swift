@@ -114,6 +114,12 @@ struct SettingsView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.vertical, Spacing.xs)
+                    Divider().overlay(Color.keeproll.hairline)
+                    // App Review 5.1.1(i): the policy must be reachable inside the app. These open
+                    // in Safari; Keeproll itself still makes no network requests.
+                    linkRow(Text("Privacy policy"), "https://shalinth-adith.github.io/Keeproll/privacy")
+                    Divider().overlay(Color.keeproll.hairline)
+                    linkRow(Text("Support"), "https://shalinth-adith.github.io/Keeproll/support")
                 }
             }
             .padding(.horizontal, Spacing.m)
@@ -130,6 +136,21 @@ struct SettingsView: View {
         }
         .confirmationDialog("Reset the freed total?", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("Reset to zero", role: .destructive) { vm.resetFreedTotal() }
+        }
+    }
+
+    @ViewBuilder private func linkRow(_ title: Text, _ address: String) -> some View {
+        if let url = URL(string: address) {
+            Link(destination: url) {
+                HStack {
+                    title.font(Font.keeproll.body).foregroundStyle(Color.keeproll.inkPrimary)
+                    Spacer()
+                    Image(systemName: "arrow.up.right").font(Font.keeproll.caption.weight(.bold)).foregroundStyle(Color.keeproll.accent)
+                }
+                .frame(minHeight: Layout.minTouchTarget)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
         }
     }
 
@@ -177,7 +198,7 @@ struct SettingsView: View {
                     Text(label(for: state)).font(Font.keeproll.caption).foregroundStyle(color(for: state))
                 }
                 Spacer(minLength: Spacing.s)
-                Text(state.canRead && state != .limited ? "" : (state == .notDetermined ? "Allow" : "Change"))
+                Text(state.canRead && state != .limited ? "" : (state == .notDetermined ? "Continue" : "Change"))
                     .font(Font.keeproll.caption.weight(.semibold))
                     .foregroundStyle(Color.keeproll.accent)
                 Image(systemName: "chevron.right").font(Font.keeproll.caption.weight(.bold)).foregroundStyle(Color.keeproll.inkTertiary)

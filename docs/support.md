@@ -21,7 +21,7 @@ Keeproll looks for camera metadata, chat-app file names and sizes. Some editing 
 Yes. Keeproll writes a backup (`.vcf`) before any contact change and offers it on the Summary screen. Open the file on your iPhone to restore the originals.
 
 **Where are vault photos?**
-Only on this iPhone, inside Keeproll, protected by Face ID or your passcode. They are not in iCloud or your photo library. Removing one from the vault is permanent, so save it back to Photos first if you want to keep it.
+Only on this iPhone, inside Keeproll, protected by Face ID or your passcode. They are not in your photo library or iCloud Photos, but they are included in your iPhone's own backups. Removing one from the vault is permanent, so save it back to Photos first if you want to keep it.
 
 **The scan is slow the first time.**
 The first scan analyses every photo on the device. After that, results are cached and a rescan takes seconds.
