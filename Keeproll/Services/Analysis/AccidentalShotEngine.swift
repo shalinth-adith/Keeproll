@@ -188,6 +188,8 @@ nonisolated enum AccidentalShotEngine {
     ///   completely out of focus, while clothing, car doors and walls have crisp edges.
     /// - **Shape.** Only one edge, or two adjacent edges (a corner), may be mostly warm. A
     ///   warm background touches every edge; a sunset or a wooden table touches three or four.
+    /// - **Ground.** A warm area along the whole bottom that also runs off both sides is
+    ///   sand, soil or a table top. (A finger covering the entire bottom is missed.)
     /// - **Colour.** Red must clearly beat green (skin with light through it), which
     ///   excludes sand, wood and beige walls.
     /// - **Side.** The finger's own edge is left, right or bottom, never the top: the top of
@@ -224,6 +226,10 @@ nonisolated enum AccidentalShotEngine {
             let pair = Set(covered)
             if pair == [.left, .right] || pair == [.top, .bottom] { return 0 }
         }
+
+        // Ground, not a finger: sand, soil or a table fills the bottom and runs off both
+        // sides. A fingertip comes in from one side or a corner.
+        if coverage(.bottom) >= 0.95 && min(coverage(.left), coverage(.right)) >= 0.1 { return 0 }
 
         // Focus: the median Laplacian along the blob's inner edge. A soft edge ramps
         // smoothly (Laplacian near 0); a crisp one steps (Laplacian near the contrast).

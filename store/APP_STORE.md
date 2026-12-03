@@ -24,50 +24,7 @@ Everything App Store Connect asks for, ready to paste. Character limits in brack
 
 ## Description [4000]
 
-> Free. No subscription, no ads, no trial that turns into a weekly charge. Keeproll finds what's quietly filling your iPhone and lets you decide what goes: nothing is deleted until you approve it on a Review screen, and nothing ever leaves your phone.
->
-> **Free, for real**
-> • Every feature works without paying. There is nothing to unlock.
-> • No subscription, no ads, no account.
-> • No "your phone is full" warnings to rush you into buying.
->
-> **What it finds**
-> • Similar photos and exact duplicates, with the sharpest shot marked Best
-> • Screenshots, old and new
-> • Blurry, out-of-focus photos
-> • Accidental shots: pocket photos, black frames and a finger over the lens
-> • Large videos, with one-tap HEVC compression that keeps the date and place
-> • Smart Trim: videos with long dark, silent stretches, saved as a shorter copy that keeps the rest exactly as it was
-> • Photos saved from chat apps like WhatsApp and Telegram, told apart from the ones you shot
-> • Expired screenshots: one-time codes, boarding passes, tickets, deliveries and coupons that are past their date
-> • Live Photos you can turn into stills to drop the motion clip
-> • Duplicate contacts, merged without losing a number or an email
-> • Old and duplicate calendar events
->
-> **Safe by design**
-> • Nothing is pre-selected. Every suggestion is one explicit tap.
-> • Review shows every item before anything is removed; tap any to keep it.
-> • Photos and videos go to Recently Deleted for 30 days, so you can change your mind.
-> • Contacts and calendar changes are backed up to a file you can share before they happen.
-> • Favourites are never suggested.
->
-> **Private by design**
-> • No account. No network access. No analytics.
-> • Everything is analysed on your iPhone, including the on-device text reading for expired screenshots. Text is read once and never stored.
-> • The private vault keeps photos behind Face ID or your passcode, out of your photo library. Keeproll never uploads them.
->
-> **Fast**
-> • Scans a 7,000-photo library in under a minute the first time, and in a couple of seconds after that.
-> • Results appear while the scan is still running.
->
-> **Honest**
-> • Keeproll never claims to clear caches or "junk": iOS doesn't allow apps to do that, and we won't pretend otherwise.
-> • Space in iCloud-only photos is labelled as iCloud space.
-> • A storage forecast on Home tells you where your free space is heading, once it has three days of readings.
->
-> Also: swipe to sort suggestions one by one, a Home Screen widget with your free space, dark mode, Dynamic Type and VoiceOver throughout.
->
-> Keep what matters.
+Paste `store/description.txt` as it is (1,669 characters). It is plain text, because the App Store shows Markdown marks as characters.
 
 ## Keywords [100]
 

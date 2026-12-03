@@ -10,7 +10,7 @@
 | Build | PASS | Debug (iPhone 17 simulator) and Release (`generic/platform=iOS`, no signing): zero errors, zero warnings |
 | Type Safety | PASS | Swift 6 strict concurrency, checked by the compiler during build |
 | Lint | WARN | SwiftLint not installed; not run |
-| Tests | PASS | Swift Testing: 149 tests in 27 suites passed (iOS 26; the 144 from before the fixes also passed on iOS 27) |
+| Tests | PASS | Swift Testing: 151 tests in 27 suites passed (iOS 26, re-run after the sand-dune fix; the 144 from before the fixes also passed on iOS 27) |
 | Database (RLS) | SKIP | No backend; on-device only |
 | Auth Middleware | SKIP | No login or network (CLAUDE.md §5) |
 | Privacy gates | PASS | No network APIs; deletion APIs only in their services; no `CNContactNoteKey` |

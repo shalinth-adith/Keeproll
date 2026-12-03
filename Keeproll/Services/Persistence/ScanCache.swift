@@ -70,7 +70,7 @@ actor ScanCache {
     /// Bump when the Accidental Shots statistics change meaning; stale ones are dropped.
     /// 3 adds lit share and saturation, a soft-edge finger score, and a byte length per
     /// section so a stale section is skipped cleanly.
-    private static let exposureVersion: UInt8 = 3
+    private static let exposureVersion: UInt8 = 4 // 4: finger score ignores warm ground
     /// Bump when the Smart Trim rules change; stale dead ranges are dropped.
     /// 4: dead means dark and quiet (sound is checked); section length prefix.
     private static let trimVersion: UInt8 = 4

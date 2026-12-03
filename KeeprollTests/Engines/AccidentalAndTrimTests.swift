@@ -141,6 +141,23 @@ struct AccidentalShotTests {
         #expect(stats.fingerScore == 0)
     }
 
+    @Test func softSandDunesAreNotAFinger() {
+        // Orange dunes with a soft, sloping horizon: warm along the whole bottom and up both
+        // sides. Flagged as a finger until 2026-12-03.
+        let stats = Frame.stats { u, v in Frame.mix((120, 180, 215), (215, 145, 85), (v - 0.62 + u * 0.1) / 0.15) }
+        #expect(stats.fingerScore == 0)
+        #expect(verdict(stats) == nil)
+    }
+
+    @Test func softFingerFromTheBottomIsStillAFinger() {
+        // Covers most of the bottom but only one side.
+        let stats = Frame.stats { u, v in
+            let d = ((u - 0.35) * (u - 0.35) + (1 - v) * (1 - v)).squareRoot()
+            return Frame.mix(Frame.skin, Frame.smooth(u, v), (d - 0.45) / 0.15)
+        }
+        #expect(verdict(stats) == .finger)
+    }
+
     @Test func favouritesAreNeverFlagged() {
         let stats = Frame.stats { _, _ in (0, 0, 0) }
         #expect(AccidentalShotEngine.verdict(stats: stats, sharpness: 0, isFavorite: true) == nil)
