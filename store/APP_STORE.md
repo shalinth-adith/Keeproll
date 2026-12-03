@@ -40,7 +40,7 @@ Paste `store/description.txt` as it is (1,669 characters). It is plain text, bec
 | Privacy policy URL | `https://shalinth-adith.github.io/Keeproll/privacy` |
 | Marketing URL (optional) | `https://github.com/shalinth-adith/Keeproll` |
 
-Both pages are `docs/privacy.md` and `docs/support.md`. Turn on GitHub Pages (Settings → Pages → Deploy from a branch → `main`, folder `/docs`) and they're served at the paths above; `docs/_config.yml` keeps the internal docs out of the site.
+Both pages are `docs/privacy.md` and `docs/support.md`. GitHub Pages has served them at the paths above since 4 Dec 2026 (`main`, `/docs`); `docs/_config.yml` keeps the internal docs out of the site.
 
 ## App Privacy (nutrition label)
 
