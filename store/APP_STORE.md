@@ -71,9 +71,9 @@ Everything App Store Connect asks for, ready to paste. Character limits in brack
 
 ## Keywords [100]
 
-> `storage,duplicate,photos,similar,screenshot,video,compress,whatsapp,contacts,live photo,trim,space`
+> `storage,duplicate,photos,similar,screenshot,video,compress,cleaner,contacts,live photo,trim,space`
 
-(98 characters; don't repeat words from the name or subtitle, and no price words such as "free")
+(97 characters; no other company's trademarks, such as chat app names; don't repeat words from the name or subtitle, and no price words such as "free")
 
 ## URLs
 
@@ -100,20 +100,11 @@ Both pages are `docs/privacy.md` and `docs/support.md`. Turn on GitHub Pages (Se
 
 ## Screenshots
 
-`store/screenshots/6.9/` holds the 1320 × 2868 set for the 6.9-inch slot (also accepted for 6.5-inch), captured 1 Dec 2026 on the iPhone 17 Pro Max simulator. Order:
+`store/screenshots/6.3/` holds the 10 images for the 6.1"/6.3" slot (1206 × 2622), captured 3 Dec 2026 on the iPhone 17 simulator with drawn demo photos (no real photos or people). Upload them in file order. Regenerate with `swift scripts/make_store_screenshots.swift` from `store/screenshots/raw-6.3/`.
 
-1. Home — "No subscription. No ads."
-2. Results — "Every suggestion, one tap"
-3. Similar photos — "The sharpest shot is kept"
-4. Accidental shots — "Pocket shots, found for you"
-5. Smart Trim — "Cut the dark parts of videos"
-6. Saved from chats — "Know what came from WhatsApp"
-7. Expired screenshots — "Codes and passes past their date"
-8. Review — "Nothing goes until you say so"
-9. Live Photos — "Keep the still, drop the clip"
-10. Onboarding — "Private. On your iPhone only."
+Don't use the older `store/screenshots/6.9/` set: image 1 mentions price and image 3 shows a grouping bug that is now fixed. The 6.9" slot is optional.
 
-Raw captures are in `store/screenshots/raw/`; regenerate the framed set with `swift scripts/make_store_screenshots.swift`.
+`store/artwork/` holds the Header (3840 × 1646) and Search Results (3840 × 2560) images.
 
 ## Version 1.0 "What's new"
 

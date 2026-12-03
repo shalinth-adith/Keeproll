@@ -1,5 +1,5 @@
-// Frames raw simulator captures (1320 × 2868) into App Store screenshots of the same
-// size: a caption on the mint canvas, the capture below with rounded corners.
+// Frames raw iPhone 17 captures (1206 × 2622) into App Store screenshots of the same
+// size, for the 6.1"/6.3" slot: a caption on the mint canvas, the capture below with rounded corners.
 // Usage: swift scripts/make_store_screenshots.swift [rawDir] [outDir]
 import CoreGraphics
 import CoreText
@@ -8,11 +8,11 @@ import ImageIO
 import UniformTypeIdentifiers
 
 let args = CommandLine.arguments
-let rawDir = URL(fileURLWithPath: args.count > 1 ? args[1] : "store/screenshots/raw")
-let outDir = URL(fileURLWithPath: args.count > 2 ? args[2] : "store/screenshots/6.9")
+let rawDir = URL(fileURLWithPath: args.count > 1 ? args[1] : "store/screenshots/raw-6.3")
+let outDir = URL(fileURLWithPath: args.count > 2 ? args[2] : "store/screenshots/6.3")
 try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
 
-let width = 1320, height = 2868
+let width = 1206, height = 2622
 let canvas = CGColor(red: 0xE9 / 255, green: 0xF3 / 255, blue: 0xEF / 255, alpha: 1) // app canvas token
 let ink = CGColor(red: 0x13 / 255, green: 0x18 / 255, blue: 0x1B / 255, alpha: 1)
 let inkSecondary = CGColor(red: 0x5B / 255, green: 0x67 / 255, blue: 0x70 / 255, alpha: 1)
@@ -20,16 +20,16 @@ let accent = CGColor(red: 0x0B / 255, green: 0x7A / 255, blue: 0x6F / 255, alpha
 
 // (raw file, headline, subline)
 let plan: [(String, String, String)] = [
-    ("01-home.png", "No subscription. No ads.", "Every feature, free. Nothing leaves your iPhone."),
-    ("02-results.png", "Every suggestion, one tap", "Nothing is pre-selected. You choose."),
-    ("03-similar.png", "The sharpest shot is kept", "Bursts and duplicates, with Best marked."),
-    ("09-accidental.png", "Pocket shots, found for you", "Black frames and a finger over the lens."),
-    ("10-trim.png", "Cut the dark parts of videos", "A trimmed copy first. The original goes to Review."),
-    ("04-chats.png", "Know what came from WhatsApp", "Forwards told apart from your own photos."),
-    ("05-expired.png", "Codes and passes past their date", "Read on your iPhone. Never stored."),
-    ("06-review.png", "Nothing goes until you say so", "Review every item. Photos go to Recently Deleted."),
-    ("07-live.png", "Keep the still, drop the clip", "Live Photos to stills, same date and place."),
-    ("08-onboarding.png", "Private. On your iPhone only.", "No account. No network. No analytics."),
+    ("home.png", "Keep what matters", "See what's filling your iPhone."),
+    ("similar.png", "Keep the best shot", "Similar photos, with the sharpest marked."),
+    ("review.png", "You approve every delete", "Nothing goes until you say so."),
+    ("results.png", "Everything in one place", "Photos, videos, contacts and calendar."),
+    ("accidental.png", "Pocket shots, found", "Black frames and a finger over the lens."),
+    ("chats.png", "Spot photos from chats", "Told apart from the ones you took."),
+    ("expired.png", "Clear expired passes", "Old codes, tickets and deliveries."),
+    ("swipe.png", "Swipe to sort", "Right to keep, left to remove."),
+    ("compare.png", "Compare up close", "Check each shot before you choose."),
+    ("privacy.png", "Private by design", "No account. Nothing is uploaded."),
 ]
 
 func draw(_ text: String, size: CGFloat, weight: String, color: CGColor, at y: CGFloat, in ctx: CGContext) {
@@ -55,8 +55,8 @@ for (index, (file, headline, subline)) in plan.enumerated() {
     ctx.fill(CGRect(x: 0, y: 0, width: width, height: height))
 
     // Captions (CoreGraphics y is bottom-up).
-    draw(headline, size: 78, weight: "bold", color: ink, at: CGFloat(height) - 250, in: ctx)
-    draw(subline, size: 42, weight: "regular", color: inkSecondary, at: CGFloat(height) - 330, in: ctx)
+    draw(headline, size: 80, weight: "bold", color: ink, at: CGFloat(height) - 215, in: ctx)
+    draw(subline, size: 42, weight: "regular", color: inkSecondary, at: CGFloat(height) - 292, in: ctx)
 
     // The capture, scaled to 84 % width, rounded, with a soft shadow, bleeding off the bottom.
     let scale: CGFloat = 0.88

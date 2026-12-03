@@ -16,7 +16,7 @@ KeeprollWidget/Info.plist
 
 # Claude Code local state
 .claude/cache/
-.claude/logs/
+**/.claude/logs/
 .claude/.session-start-timestamp
 
 # Secrets (none expected — app has no network)
