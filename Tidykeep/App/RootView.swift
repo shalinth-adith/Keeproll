@@ -5,6 +5,21 @@ struct RootView: View {
     let env: AppEnvironment
     @Environment(\.scenePhase) private var scenePhase
     @State private var showWhatsNew = false
+    /// Decided once per cold launch: never on the first run (onboarding has its own opening),
+    /// and never when coming back from the background.
+    @State private var showLaunch: Bool
+
+    init(env: AppEnvironment) {
+        self.env = env
+        _showLaunch = State(initialValue: env.settings.hasCompletedOnboarding)
+    }
+
+    /// Waits for the launch animation, so the sheet doesn't slide up over it.
+    private func presentWhatsNewIfNeeded() {
+        guard env.settings.hasCompletedOnboarding else { return }
+        if WhatsNew.shouldShow(lastSeen: env.settings.lastSeenBuild) { showWhatsNew = true }
+        else if env.settings.lastSeenBuild == nil { env.settings.lastSeenBuild = WhatsNew.currentBuild } // installs that predate the sheet
+    }
 
     /// Watches the library once Photos access exists. Deleted photos disappear from every
     /// list and from the cart straight away.
@@ -77,6 +92,14 @@ struct RootView: View {
             }
         }
         .tidykeepBackground()
+        .overlay {
+            if showLaunch {
+                LaunchView {
+                    showLaunch = false
+                    presentWhatsNewIfNeeded()
+                }
+            }
+        }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             env.scanStore.refreshPermissions()
@@ -88,10 +111,7 @@ struct RootView: View {
         .task {
             env.settings.recordSession()
             DiagnosticsService.shared.start()
-            if env.settings.hasCompletedOnboarding {
-                if WhatsNew.shouldShow(lastSeen: env.settings.lastSeenBuild) { showWhatsNew = true }
-                else if env.settings.lastSeenBuild == nil { env.settings.lastSeenBuild = WhatsNew.currentBuild } // installs that predate the sheet
-            }
+            if !showLaunch { presentWhatsNewIfNeeded() }
             startLibraryMonitor()
             #if DEBUG
             if env.scanStore.photosPermission.canRead {

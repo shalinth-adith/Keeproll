@@ -168,3 +168,7 @@ A least-squares trend over at most 30 daily samples, never fewer than three dist
 
 ### Amendment — 2026-12-04 (rename to Tidykeep)
 **The app is now Tidykeep** (App Store name "Tidykeep: Photo Cleaner"), chosen by the owner because "Keeproll: Photo Cleaner" is already on the App Store. The code, targets, public pages and repo follow the new name. The Bundle ID, app group and log subsystem keep `me.adithyan.shalinth.Sift`, so saved data and the App Store Connect record carry over. Build 6. Entries above keep the old name as history.
+
+### Amendment — 2026-12-04 (launch animation, build 9)
+- **Every cold launch after onboarding opens with a short animation** (`LaunchView`, about 1.4 s): the card pile fans out into the mark, the check draws, then it fades to Home. It isn't shown on the first run (onboarding has its own opening) or when returning from the background. It lies over Home, which loads underneath; a tap skips it; Reduce Motion gets a plain fade; VoiceOver skips it. What's New waits until it ends.
+- **The build number jumps from 6 to 9** because App Store Connect renumbered the uploads of builds 5 and 6 to 7 and 8.
