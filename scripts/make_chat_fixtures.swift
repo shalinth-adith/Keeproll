@@ -7,7 +7,7 @@ import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-let outDir = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "KeeprollTests/Fixtures/Chats")
+let outDir = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "TidykeepTests/Fixtures/Chats")
 try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
 let space = CGColorSpaceCreateDeviceRGB()
 

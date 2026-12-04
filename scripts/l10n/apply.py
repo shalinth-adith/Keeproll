@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from translations_hi import T as HI
 from translations_ta import T as TA
 
-path = 'Keeproll/Resources/Localizable.xcstrings'
+path = 'Tidykeep/Resources/Localizable.xcstrings'
 d = json.load(open(path))
 missing = {'hi': [], 'ta': []}
 for key, entry in d['strings'].items():

@@ -1,4 +1,4 @@
-# Keeproll — QA and Security Report
+# Tidykeep — QA and Security Report
 
 **Build:** 1.0 (4), commit `620d218` · **Date:** 18 Oct 2026 · **Devices:** iPhone 17 Pro and 17 Pro Max simulators (iOS 26); Release build compiled for device.
 
@@ -38,14 +38,14 @@ The High items are one UI dead end, one way to view the private vault without un
 
 **H1. Compare screen traps the user. No back button, and the edge swipe doesn't work.** *Found in UI, confirmed in code.*
 
-- **Where:** `Keeproll/Features/SimilarPhotos/CompareView.swift:82-105`.
+- **Where:** `Tidykeep/Features/SimilarPhotos/CompareView.swift:82-105`.
 - **Cause:** The bottom thumbnail strip is a fixed-width row (48 pt per photo) with no scroll view. A group of 12 photos is about 660 pt wide, so the whole screen lays out wider than the phone. That pushes the back button and "Make Best" off both edges, and clips the strip itself.
 - **Reproduce:** Open any similar group with more than about 6 photos and tap a photo. There is no back button. Tapping where it should be does nothing, and the left-edge swipe only pages the photo viewer. The only way out is to force-quit the app.
 - **Fix:** Wrap the strip in a horizontal `ScrollView` with `.scrollTargetLayout`, and auto-scroll to the current photo.
 
 **H2. The private vault can be viewed without unlocking.** *Code audit.*
 
-- **Where:** `Keeproll/Features/Vault/VaultView.swift:49-54, 101, 121, 145`.
+- **Where:** `Tidykeep/Features/Vault/VaultView.swift:49-54, 101, 121, 145`.
 - **Cause:** Two gaps.
   - When the app goes to the background, `lockNow()` clears the vault list but never closes the open item sheet.
   - The privacy cover is drawn under that sheet.
@@ -56,7 +56,7 @@ The High items are one UI dead end, one way to view the private vault without un
 
 **H3. Merging contacts silently loses fields, and the backup doesn't contain them.** *Code audit, confirmed in code.*
 
-- **Where:** `Keeproll/Services/Contacts/ContactsService.swift:9-19, 121-162`. The UI promises "Merging keeps every number and email" and "nothing is lost".
+- **Where:** `Tidykeep/Services/Contacts/ContactsService.swift:9-19, 121-162`. The UI promises "Merging keeps every number and email" and "nothing is lost".
 - **Cause:** Several fields are never read, merged or backed up: social profiles, instant-message addresses, relations, anniversaries and other dates, department, and phonetic names. The photo is read but left out of the backup file. Notes can't be read at all, because Apple requires a special permission.
 - **Effect:** "Merge all" then Confirm permanently deletes those fields from the merged-away cards. Contacts has no Recently Deleted, so they can't be recovered.
 - **Fix:**
@@ -176,7 +176,7 @@ The High items are one UI dead end, one way to view the private vault without un
 - Cancelling the iOS prompt deletes nothing (17 screenshots before, 17 after), and the cart stays.
 - Confirming deletes exactly 12 (17 became 5), and the kept one survives.
 - Summary shows the right count-up, category row and Recently Deleted note.
-- Share shows the card with "I freed 851 KB with Keeproll". Save Image wrote a 1440×1440 PNG with no crash.
+- Share shows the card with "I freed 851 KB with Tidykeep". Save Image wrote a 1440×1440 PNG with no crash.
 - Swipe: removing one adds it to the cart, and Undo takes it back out.
 
 **Code audit, with file:line evidence in the auditor's notes**

@@ -1,4 +1,4 @@
-Keeproll finds what's quietly filling your iPhone and lets you decide what goes. Nothing is deleted until you approve it, and nothing leaves your phone.
+Tidykeep finds what's quietly filling your iPhone and lets you decide what goes. Nothing is deleted until you approve it, and nothing leaves your phone.
 
 Free. No subscription, no ads, no account.
 
@@ -42,4 +42,4 @@ ALSO INCLUDED
 • English, Hindi and Tamil
 
 
-Keeproll doesn't claim to clear caches or speed up your iPhone, because iOS doesn't let apps do that. It helps you remove what you no longer need, and keep what matters.
+Tidykeep doesn't claim to clear caches or speed up your iPhone, because iOS doesn't let apps do that. It helps you remove what you no longer need, and keep what matters.

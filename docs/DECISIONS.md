@@ -165,3 +165,6 @@ A least-squares trend over at most 30 daily samples, never fewer than three dist
 - **The Review bar is attached to each page, not around the navigation stack**, so a page's own bottom button stacks above it (Live Photos' Convert was hidden behind it).
 - **Settings › About links to the privacy policy and support pages** (App Review 5.1.1(i)). They open in Safari; the app still makes no requests.
 - **Warm ground is not a finger.** Orange sand dunes were flagged as "Finger over the lens". The finger rule now rejects a warm area that fills the whole bottom edge and runs off both sides (dunes: bottom 100 %, sides 31 % and 42 %; the finger fixture: right side 0 %). Cost: a finger across the entire bottom is missed. Cached scores are recomputed once (exposure section v4).
+
+### Amendment — 2026-12-04 (rename to Tidykeep)
+**The app is now Tidykeep** (App Store name "Tidykeep: Photo Cleaner"), chosen by the owner because "Keeproll: Photo Cleaner" is already on the App Store. The code, targets, public pages and repo follow the new name. The Bundle ID, app group and log subsystem keep `me.adithyan.shalinth.Sift`, so saved data and the App Store Connect record carry over. Build 6. Entries above keep the old name as history.

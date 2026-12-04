@@ -3,7 +3,7 @@
 # Usage: scripts/make_accidental_fixtures.sh [simulator-udid]  (adds them to the simulator when given)
 set -e
 cd "$(dirname "$0")/.."
-A=KeeprollTests/Fixtures/Accidental; T=KeeprollTests/Fixtures/Trim
+A=TidykeepTests/Fixtures/Accidental; T=TidykeepTests/Fixtures/Trim
 mkdir -p $A $T
 F=(ffmpeg -loglevel error -y)
 S=2016x1512

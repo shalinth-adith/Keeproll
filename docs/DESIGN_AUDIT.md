@@ -1,4 +1,4 @@
-# Keeproll — Design Audit & Redesign (v2 → v3 → v4)
+# Tidykeep — Design Audit & Redesign (v2 → v3 → v4)
 
 > Date: 2026-09-25. Every screen was walked in the iPhone 17 Pro simulator, in light and dark mode, with seeded fixtures (22 photos, 6 videos, 6 calendar events, contacts locked). Findings are ordered by impact. Each one names the screen, the evidence, the fix, and its status. Screenshots of the result live in `docs/design-screenshots/`.
 
@@ -12,11 +12,11 @@ Severity: **P1** = hurts the core loop or first impression · **P2** = visible p
 
 | # | Sev | Finding | Evidence | Fix |
 |---|---|---|---|---|
-| D1 | P1 | **Inverted hierarchy.** The hero is a 220 pt ring whose big number is *free space of total* (device trivia). Keeproll's actual value, "Up to 214 MB can be freed", is a pill underneath, and the six actionable cards start below the fold. | Hero card is ~1,000 px tall on a 2,622 px screen; "Ready to clean" header lands at y ≈ 1,550. | `StorageHero` v2: a horizontal layout. A 116 pt ring on the left (free % in the centre), and on the right the freeable amount as the hero number, with "free of total" as a footnote. Card height roughly halves; the first row of cards is above the fold. |
-| D2 | P1 | **Redundant legend.** The six-item legend repeats every number that the cards directly below already show, and adds "Used 476 GB", which Keeproll can do nothing about. | Legend + cards show the same four values twice. | Legend removed. The ring's coloured segments stay; the cards carry the numbers. |
+| D1 | P1 | **Inverted hierarchy.** The hero is a 220 pt ring whose big number is *free space of total* (device trivia). Tidykeep's actual value, "Up to 214 MB can be freed", is a pill underneath, and the six actionable cards start below the fold. | Hero card is ~1,000 px tall on a 2,622 px screen; "Ready to clean" header lands at y ≈ 1,550. | `StorageHero` v2: a horizontal layout. A 116 pt ring on the left (free % in the centre), and on the right the freeable amount as the hero number, with "free of total" as a footnote. Card height roughly halves; the first row of cards is above the fold. |
+| D2 | P1 | **Redundant legend.** The six-item legend repeats every number that the cards directly below already show, and adds "Used 476 GB", which Tidykeep can do nothing about. | Legend + cards show the same four values twice. | Legend removed. The ring's coloured segments stay; the cards carry the numbers. |
 | D3 | P2 | **Uneven cards with dead space.** "Duplicate Contacts" and "Old Calendar Events" wrap to two lines, so their row is taller and the neighbours have blank bottoms; numbers sit at different heights across cards. | Rows 2–3 of the grid. | Cards use a short title (`CleanupCategory.cardTitle`: Similar, Screenshots, Blurry, Videos, Contacts, Calendar) and a horizontal layout: 36 pt tile on the left, title → number → caption on the right. Cards drop from ~160 pt to ~100 pt tall, every card in a row is the same height, and all six fit on the first screen with the hero. |
 | D4 | P2 | **Chevron-in-a-circle noise.** Each card has a 28 pt chevron button that duplicates the card's own tap affordance. | Every card. | Chevron removed. State moved into the number line instead of a corner badge: “Locked” with a lock in `warning`, “All clear” with a check in `success`, “Scanning” with a spinner. |
-| D5 | P2 | **No brand presence.** The home screen is a plain "Keeproll" large title; the mark that anchors onboarding and the app icon never appears again. | Dashboard nav bar. | A brand header: `KeeprollMarkTile` + "Keeproll" wordmark, with Rescan as a 44 pt icon button on the right. The system nav bar is hidden on the dashboard only. |
+| D5 | P2 | **No brand presence.** The home screen is a plain "Tidykeep" large title; the mark that anchors onboarding and the app icon never appears again. | Dashboard nav bar. | A brand header: `TidykeepMarkTile` + "Tidykeep" wordmark, with Rescan as a 44 pt icon button on the right. The system nav bar is hidden on the dashboard only. |
 | D6 | P3 | **Unlabelled tools.** Swipe and Vault rows float after the category grid with no section header, and the debug "Calibrate" link sits between them and the "freed so far" line. | Below the grid. | "More tools" section header. "Freed so far" moves directly under the hero. The debug link is last, tertiary, and DEBUG-only as before. |
 | D7 | P3 | **Two tools, one colour.** Swipe and Vault tiles are both accent teal, so they read as the same thing. | Tool rows. | Vault uses `catVault` (slate); Swipe keeps the accent. |
 
@@ -42,7 +42,7 @@ Severity: **P1** = hurts the core loop or first impression · **P2** = visible p
 
 | # | Sev | Finding | Fix |
 |---|---|---|---|
-| G1 | P3 | Card numbers use `title` (title2 semibold, default design) while hero numbers use rounded bold; two number voices. | New `Font.keeproll.display` (title2, rounded, bold, monospaced digits) for card and section numbers. |
+| G1 | P3 | Card numbers use `title` (title2 semibold, default design) while hero numbers use rounded bold; two number voices. | New `Font.tidykeep.display` (title2, rounded, bold, monospaced digits) for card and section numbers. |
 | G2 | — | Tokens, Dynamic Type, Reduce Motion, VoiceOver labels, 44 pt targets, light/dark parity: all present and kept. | — |
 
 ### Found while verifying at AX5 (largest accessibility text size)
@@ -79,7 +79,7 @@ v3 achieved calm by removing everything, and the owner read the result as empty.
 
 | # | Finding on v3 | Fix (v4) |
 |---|---|---|
-| E1 | **No arrival moment.** After onboarding the user landed straight on a list of numbers. | New **Home** screen: brand row, a gradient hero card with the storage ring, one primary action (“Scan my iPhone” → “See what to clean”), two stat tiles, and a “What Keeproll checks” grid. Results is a push from Home; `finishCleanup()` lands on Results. |
+| E1 | **No arrival moment.** After onboarding the user landed straight on a list of numbers. | New **Home** screen: brand row, a gradient hero card with the storage ring, one primary action (“Scan my iPhone” → “See what to clean”), two stat tiles, and a “What Tidykeep checks” grid. Results is a push from Home; `finishCleanup()` lands on Results. |
 | E2 | **Nothing to look at.** One 6 pt bar was the only graphic in the app. | The ring returns as the Home hero on the brand gradient with glowing category arcs and a scan-progress arc; onboarding gets three illustrated heroes built from the design system's own tiles. |
 | E3 | **No hierarchy between surfaces.** Everything sat on the canvas at the same level. | `.card()` with one soft shadow step for every group, row and dashboard entry; `Elevation.floating` for the selection bar; a `Radius.sheet` card for heroes and totals. Dark mode uses a hairline instead of shadow. |
 | E4 | **Categories had no identity.** Plain coloured symbols. | `CategoryTile` (symbol on its gradient tile) everywhere a category appears: Home checks, Results cards, Review headers, Summary rows, onboarding satellites. |
@@ -87,10 +87,10 @@ v3 achieved calm by removing everything, and the owner read the result as empty.
 | E6 | Sections were unlabelled. | “Photos & videos”, “Contacts & calendar”, “Tools” with `SectionHeader`s. |
 | E7 | Empty states and Summary had lost their warmth. | `EmptyState` symbol back in an `accentSoft` circle; Summary rings restored. |
 
-| E8 | **“What Keeproll checks” grid cut at the fold** (owner report): with three tiles per row, the second row sat exactly at the bottom edge on a 6.1″ screen, so the user saw a strip of icons with no names. | Replaced with one card of full rows: tile, full category name, a one-line description (or “Needs access · tap to allow”), last-known value, chevron. A list degrades gracefully at any fold; a tile grid does not. “All results” link in the section header. |
+| E8 | **“What Tidykeep checks” grid cut at the fold** (owner report): with three tiles per row, the second row sat exactly at the bottom edge on a 6.1″ screen, so the user saw a strip of icons with no names. | Replaced with one card of full rows: tile, full category name, a one-line description (or “Needs access · tap to allow”), last-known value, chevron. A list degrades gracefully at any fold; a tile grid does not. “All results” link in the section header. |
 | E9 | **No settings.** Permission status, cache and the freed total had no home; the only way to change access was to know about iOS Settings. | New Settings screen (gear on Home): Access (Photos / Contacts / Calendar with status and Allow / Change), Data on this iPhone (clear scan cache, reset freed total, replay onboarding), About (version, privacy). Selection bar hidden there. |
 
-| E10 | **Permissions asked piecemeal** (owner request): photos and contacts had their own onboarding pages and calendar was only asked when its screen was opened, so the first-run flow was three pages and still incomplete. | Onboarding is two pages: how it works, then **Set up access** with all three permissions in one card, per-row Allow, an “Allow all” that sequences the system prompts, and “Start using Keeproll” once every prompt is answered. Calendar is now asked up front. |
+| E10 | **Permissions asked piecemeal** (owner request): photos and contacts had their own onboarding pages and calendar was only asked when its screen was opened, so the first-run flow was three pages and still incomplete. | Onboarding is two pages: how it works, then **Set up access** with all three permissions in one card, per-row Allow, an “Allow all” that sequences the system prompts, and “Start using Tidykeep” once every prompt is answered. Calendar is now asked up front. |
 
 Verified in the simulator: onboarding (2 pages; Allow all → Photos → Contacts → Calendar prompts → green checks → Start), Home (locked, scanning, results, list of checks), Settings, Results (populated, select recommended → 18 items in the bar, contacts/calendar and tools sections), Similar, Review; light, dark and AX5. AX5 needed three fixes on Home: the ring shows a percentage and spells the bytes out under the pill, the pill becomes a rounded rectangle, and the tagline hides so the brand row fits.
 
@@ -110,7 +110,7 @@ Verified in the simulator: onboarding (2 pages; Allow all → Photos → Contact
 - Tests: 59/59 pass (no engine or ViewModel logic changed by this pass).
 - Simulator (iPhone 17 Pro) screenshots of the v4 build in `docs/design-screenshots/`:
   `00-onboarding-1/2/3`, `01-home-light`, `01-home-dark`, `02-results-light`, `02b-results-selected`, `02c-results-bottom-dark`, `03-similar-light`, `06-home-ax5`, `09-review-light`; earlier v3 captures of Videos, Calendar, Screenshots and Summary remain for reference.
-- End-to-end: Screenshots → Select all → Review → Confirm → iOS delete prompt → Summary → dashboard shows “All clear” for Screenshots and “Keeproll has freed 440 KB so far”.
+- End-to-end: Screenshots → Select all → Review → Confirm → iOS delete prompt → Summary → dashboard shows “All clear” for Screenshots and “Tidykeep has freed 440 KB so far”.
 - Grep gates (§5 of CLAUDE.md): clean.
 
 ## 4. Files touched (v2 + v3)
@@ -118,7 +118,7 @@ Verified in the simulator: onboarding (2 pages; Allow all → Photos → Contact
 - New: `Core/DesignSystem/Components/Headers.swift` (`CategoryHeader`, `SelectedChip`, `HintRow`, `SectionHeader`), `Components/Rows.swift` (`ListRow`, `CategoryRow`, `RowDivider`, `StorageBar`, `StorageSegment`).
 - Removed: `Components/CategoryCard.swift`, `Components/StorageRing.swift`.
 - Rewritten: `Features/Dashboard/DashboardView.swift` (plain list).
-- Edited: `Tokens.swift` (`display`), `Models.swift` (`cardTitle`, unused by v3 but kept for the widget/AX labels), `ByteFormatter.swift` (`rounded`), `SelectionBar.swift` (AX stacking, no shadow), `Feedback.swift` (flat `EmptyState`, flat primer), `KeeprollMark.swift` (no glow), `OnboardingView.swift` (no glow), `MediaComponents.swift` (flat `VideoRow`), `ContactGroupCard.swift` (flat), every category view (headers and hints), `CalendarCleanupView.swift` (kept row, flat), `ReviewView.swift` and `SummaryView.swift` (flat, plain symbols), `SwipeView.swift` (flat round buttons).
+- Edited: `Tokens.swift` (`display`), `Models.swift` (`cardTitle`, unused by v3 but kept for the widget/AX labels), `ByteFormatter.swift` (`rounded`), `SelectionBar.swift` (AX stacking, no shadow), `Feedback.swift` (flat `EmptyState`, flat primer), `TidykeepMark.swift` (no glow), `OnboardingView.swift` (no glow), `MediaComponents.swift` (flat `VideoRow`), `ContactGroupCard.swift` (flat), every category view (headers and hints), `CalendarCleanupView.swift` (kept row, flat), `ReviewView.swift` and `SummaryView.swift` (flat, plain symbols), `SwipeView.swift` (flat round buttons).
 
 ## 5. Still to do (not design, listed so nobody assumes it's done)
 

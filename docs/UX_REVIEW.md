@@ -1,4 +1,4 @@
-# Keeproll — UI/UX Review, build 5 candidate
+# Tidykeep — UI/UX Review, build 5 candidate
 
 **Build:** 1.0 (4) plus the build 5 fixes, commit `2f30c58` · **Date:** 20 Oct 2026
 **Devices:** iPhone 17 Pro and iPhone 16e simulators (iOS 26), light and dark mode, default and largest text size.
@@ -8,7 +8,7 @@
 
 ## Verdict
 
-**The app is in good shape.** Keeproll already gets the hard parts right:
+**The app is in good shape.** Tidykeep already gets the hard parts right:
 
 - The whole app looks like one product.
 - The copy is honest, nothing is pre-selected, and the iOS delete prompt is never hidden.
@@ -97,7 +97,7 @@ Each of these is small to fix, and together they matter more than any new featur
 
 <img src="ux-review/02-home-2.png" width="230"> <img src="ux-review/03-results.png" width="230"> <img src="ux-review/08-results-2.png" width="230">
 
-- **Two overviews:** Home has a 12-row "What Keeproll checks" list, and Results has a 12-tile grid. Both lead to the same screens.
+- **Two overviews:** Home has a 12-row "What Tidykeep checks" list, and Results has a 12-tile grid. Both lead to the same screens.
 - **Names drift between them:**
 
 | Home | Results | Screen title |

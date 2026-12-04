@@ -1,6 +1,6 @@
 # GitHub Pages: branch main, folder /docs. Serves only the public pages below
-# (privacy, support, index) at https://shalinth-adith.github.io/Keeproll/<page>.
-title: Keeproll
+# (privacy, support, index) at https://shalinth-adith.github.io/Tidykeep/<page>.
+title: Tidykeep
 description: An iPhone storage cleaner that never deletes anything you haven't approved.
 theme: jekyll-theme-minimal
 # Internal project docs and screenshots stay in the repo but are not published.

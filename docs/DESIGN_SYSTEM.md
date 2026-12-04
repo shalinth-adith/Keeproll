@@ -1,6 +1,6 @@
-# Keeproll — Design System
+# Tidykeep — Design System
 
-> Source of truth for how Keeproll looks, moves and speaks. Code lives in `Keeproll/Core/DesignSystem/`. **Never hard-code a colour, font, spacing or radius in a feature view.** Use a token. If the token you need doesn't exist, add it here first, then in code.
+> Source of truth for how Tidykeep looks, moves and speaks. Code lives in `Tidykeep/Core/DesignSystem/`. **Never hard-code a colour, font, spacing or radius in a feature view.** Use a token. If the token you need doesn't exist, add it here first, then in code.
 >
 > **v4, "warm & alive" (2026-09-26).** The v3 flat list read as plain and empty. v4 adds a proper entry screen (Home) between onboarding and the results dashboard, brings back soft elevation and the category gradient tiles, puts the storage ring on a brand-gradient hero, and gives onboarding three illustrated heroes. Depth comes from one soft shadow step and one gradient family, never from borders. The reasoning and evidence are in [DESIGN_AUDIT.md](DESIGN_AUDIT.md) §1c. Screenshots of the current build: `docs/design-screenshots/`.
 
@@ -8,8 +8,8 @@
 
 ## 1. Principles
 
-1. **Calm, not alarming.** Many cleaner apps use scare tactics (“Your phone is full of junk!”, red warnings, fake virus scans). Keeproll is the opposite: a tidy desk, not an alarm. Red appears **only** on the final destructive button. Tips are quiet (`HintRow`, no fill); a filled `InlineBanner` is reserved for things that need attention.
-6. **Lead with what Keeproll can do.** The biggest number on any screen is the one the user can act on (“3.1 GB can be freed”, “1.3 GB · 4 groups”). Device totals are footnotes.
+1. **Calm, not alarming.** Many cleaner apps use scare tactics (“Your phone is full of junk!”, red warnings, fake virus scans). Tidykeep is the opposite: a tidy desk, not an alarm. Red appears **only** on the final destructive button. Tips are quiet (`HintRow`, no fill); a filled `InlineBanner` is reserved for things that need attention.
+6. **Lead with what Tidykeep can do.** The biggest number on any screen is the one the user can act on (“3.1 GB can be freed”, “1.3 GB · 4 groups”). Device totals are footnotes.
 7. **Soft depth, one family.** Content lives on soft-shadowed `surface` cards over the warm canvas (`.card()`); nothing is drawn with a border in light mode. There is one brand gradient (teal → deep teal) for the Home hero and the brand tile, and one tile gradient per category colour for icons. Shadows are one step (`Elevation.card`) except for the floating selection bar and the hero. Dark mode separates surfaces by value and a hairline instead of shadow.
 8. **Three-stage entry.** Onboarding (illustrated, three pages) → Home (device storage, one primary action, a glance at what was found) → Results (the full dashboard). Home is calm and always the same shape; Results is where the numbers and the "select recommended" shortcut live.
 2. **Show, then ask.** Always show the actual photo, video or contact before asking the user to decide. Numbers (GB) support the decision; they never replace seeing the items.
@@ -19,20 +19,20 @@
 
 ## 2. Brand
 
-- **Name:** Keeproll. **Tagline:** “Keep what matters.”
-- **Logo concept:** a rounded-square app icon in the Keeproll Teal gradient. Inside, three stacked rounded rectangles (photos) sit slightly offset; the top one is lifted and tilted as if being picked out of the stack, with a small white check in its corner. Flat, and no text. Build it in SF Symbols style (a 2 pt-equivalent stroke) so it matches the in-app iconography.
+- **Name:** Tidykeep. **Tagline:** “Keep what matters.”
+- **Logo concept:** a rounded-square app icon in the Tidykeep Teal gradient. Inside, three stacked rounded rectangles (photos) sit slightly offset; the top one is lifted and tilted as if being picked out of the stack, with a small white check in its corner. Flat, and no text. Build it in SF Symbols style (a 2 pt-equivalent stroke) so it matches the in-app iconography.
 - **Must not resemble** Cleanup's icon, colours or illustrations.
 - The icon needs a 1024×1024 master plus light, dark and tinted variants (the iOS 18+ icon appearances).
 
 ## 3. Colour tokens
 
-Defined as asset-catalog colour sets (`Assets.xcassets/Colors/`) with Any and Dark appearances, exposed as `Color.keeproll.<token>` (the type is `KeeprollColor`). Contrast ratios below were checked against the matching background.
+Defined as asset-catalog colour sets (`Assets.xcassets/Colors/`) with Any and Dark appearances, exposed as `Color.tidykeep.<token>` (the type is `TidykeepColor`). Contrast ratios below were checked against the matching background.
 
 ### 3.1 Neutrals
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `canvas` | `#E9F3EF` (soft mint) | `#0A1412` (green-black) | App background, under a soft accent glow at the top (`keeprollBackground()`) |
+| `canvas` | `#E9F3EF` (soft mint) | `#0A1412` (green-black) | App background, under a soft accent glow at the top (`tidykeepBackground()`) |
 | `cardFill` | `#FFFFFF` at 62 % | `#FFFFFF` at 5 % | Cards: frosted, so the mint shows through (`.card()`) |
 | `cardStroke` | `#0B7A6F` at 14 % | `#3CC7B5` at 18 % | 1 pt green edge on every card |
 | `surface` | `#FFFFFF` | `#14221F` | Solid controls over content (round buttons, chips) |
@@ -46,7 +46,7 @@ Defined as asset-catalog colour sets (`Assets.xcassets/Colors/`) with Any and Da
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `accent` | `#0B7A6F` (Keeproll Teal, 5.2:1 on white) | `#3CC7B5` (9.1:1 on canvas) | Primary buttons, selection, links, Best badge |
+| `accent` | `#0B7A6F` (Tidykeep Teal, 5.2:1 on white) | `#3CC7B5` (9.1:1 on canvas) | Primary buttons, selection, links, Best badge |
 | `accentDeep` | `#075A52` | `#126E64` | Far end of the hero gradient; text on the Home status pill |
 | `onAccent` | `#FFFFFF` | `#0E1113` | Text and icons on an accent fill |
 | `accentSoft` | `#E3F2EF` | `#123430` | Selected-cell tint, chips, banners |
@@ -72,7 +72,7 @@ Category colours only ever appear on icons, bar segments and small dots, always 
 
 The system font (SF Pro) through **Dynamic Type text styles only**. Large numbers use the rounded design with monospaced digits, so byte counts don't jitter while they animate.
 
-| Token (`Font.keeproll.*`) | Definition | Use |
+| Token (`Font.tidykeep.*`) | Definition | Use |
 |---|---|---|
 | `heroNumber` | `.system(.largeTitle, design: .rounded).weight(.bold)` + `.monospacedDigit()` | Dashboard freeable amount, category-screen totals, Review total, Summary bytes freed |
 | `title` | `.title2.weight(.semibold)` | Section titles (“Ready to clean”, “More tools”) |
@@ -91,7 +91,7 @@ Rules: never use fixed point sizes; truncate middle for file names and never for
 - **Radii (`Radius.*`):** `thumb 8 · control 12 · card 16 · sheet 24`; buttons use `Capsule()`. Always `.continuous` corners.
 - **Grid:** photo grids are 3 columns (4 when `horizontalSizeClass == .regular`; 2 at AX sizes), with a 2 pt gutter and square cells.
 - **Elevation (`Elevation.*`):** two steps. `card` = `black 7 %, radius 16, y 6` on every `.card()` in light mode (dark mode swaps it for a hairline). `floating` = `black 14 %, radius 24, y 8` on the SelectionBar; the Home hero uses `accentDeep 35 %` at the same radius. `CategoryTile` and `ToolCard` tiles carry a coloured shadow at 28 % of their own colour. No other shadows.
-- **Gradients (`KeeprollGradient.*`):** `hero` (accent → accentDeep, top-leading to bottom-trailing) for the Home hero and the brand tile; `tile(color)` (color → color 72 %) for category tiles. Nothing else is gradient-filled.
+- **Gradients (`TidykeepGradient.*`):** `hero` (accent → accentDeep, top-leading to bottom-trailing) for the Home hero and the brand tile; `tile(color)` (color → color 72 %) for category tiles. Nothing else is gradient-filled.
 - **Cards (`.card(radius:padding:)`):** `surface` fill, `Radius.card` (16) by default, `Radius.sheet` (24) for hero-sized cards, continuous corners, the `card` shadow. Groups, rows, summaries and dashboard entries all use it, so a screen has exactly one card style.
 
 ## 6. Iconography
@@ -128,7 +128,7 @@ SF Symbols only, `.hierarchical` rendering, tinted with the category colour.
 - **Reduce Motion:** replace springs and rotation with `.opacity` crossfades, and skip count-ups (show the final value).
 - **Haptics:** `.sensoryFeedback(.selection, trigger:)` on toggle; `.impact(weight: .light)` when drag-select crosses a cell; `.success` when cleaning completes; `.warning` on a partial failure.
 
-## 8. Components (`Keeproll/Core/DesignSystem/Components/`)
+## 8. Components (`Tidykeep/Core/DesignSystem/Components/`)
 
 Each component has a `#Preview` showing all of its states, in light and dark.
 
@@ -148,8 +148,8 @@ Each component has a `#Preview` showing all of its states, in light and dark.
 | `SectionHeader` | `title` text between groups, optional trailing view | `Text`, `trailing` |
 | `SettingsView` rows | `permissionRow` (tile, name, status line, Continue/Change), `actionRow` (tinted symbol, title, subtitle, chevron), `infoRow` (label · value) inside `.card()` sections | see Settings blueprint |
 | `OnboardingHero.Welcome / Access` (+ `Photos`, `Contacts` kept for reuse) | Illustrated onboarding heroes built from the design system's own tiles, mark and badges: satellites popping around the brand tile; the three permission tiles with a shield. Animated with `Motion.standard`, static under Reduce Motion. | — |
-| `AccessSetupPage` | Onboarding page 2: permission rows, one pinned “Continue” sequencing the system prompts, “Start using Keeproll” once all are decided | `scanStore`, `onFinish` |
-| `KeeprollMark` / `KeeprollMarkTile` | Brand mark (three stacked cards, top one lifted with a check) and the mark on its gradient tile with a soft glow. Home brand row, onboarding, Swipe “All sorted”. | `size`, `ink`, `check` |
+| `AccessSetupPage` | Onboarding page 2: permission rows, one pinned “Continue” sequencing the system prompts, “Start using Tidykeep” once all are decided | `scanStore`, `onFinish` |
+| `TidykeepMark` / `TidykeepMarkTile` | Brand mark (three stacked cards, top one lifted with a check) and the mark on its gradient tile with a soft glow. Home brand row, onboarding, Swipe “All sorted”. | `size`, `ink`, `check` |
 | `SelectableThumbnail` | A grid cell | `asset`, `isSelected`, `isBest`, `isCloudOnly`, size overlay; 44 pt minimum hit area for the check control |
 | `BestBadge` / `CloudBadge` | “Best” pill on a thumbnail; iCloud-only marker | teal fill, `star.fill` + text |
 | `KeepBadge` | “Keep” pill on the item that stays in a duplicate group (calendar, contacts). A label, never a tick. | teal fill, optional `star.fill` |
@@ -169,7 +169,7 @@ Each component has a `#Preview` showing all of its states, in light and dark.
 
 ## 9. Screen blueprints
 
-**Home (v4, the entry screen).** System bar hidden. Brand row (`KeeprollMarkTile` 40 pt, “Keeproll” rounded title, “Keep what matters” caption, circular Rescan and Settings buttons) → the hero: a `Radius.sheet` card on `KeeprollGradient.hero` with a corner light, the `StorageRing`, and a white status line in plain text (“Up to 213 MB can be freed” / “Checking photos · 42 %” / “Photo access needed” / “All tidy”) → one `PrimaryButton` (“Scan my iPhone” before the first scan, “See what to clean” after) → any attention banner → two `StatTile`s (“Freed so far”, “Last scan”) → `ForecastCard` → “Biggest wins” with a “See all 11” link (the top three categories by size once results exist; every category, titled “What Keeproll checks”, before the first scan or while photos are locked): **one card, one row per category** (36 pt `CategoryTile`, full title, one-line description or “Needs access · tap to allow”, last-known value, chevron). A list, not a tile grid, so it reads correctly wherever the fold falls. Then “Tools” (`ToolCard`s for Swipe and Vault) once results exist. Pull to refresh. At AX sizes the ring shows the free %, the pill becomes a rounded rectangle and the tagline hides.
+**Home (v4, the entry screen).** System bar hidden. Brand row (`TidykeepMarkTile` 40 pt, “Tidykeep” rounded title, “Keep what matters” caption, circular Rescan and Settings buttons) → the hero: a `Radius.sheet` card on `TidykeepGradient.hero` with a corner light, the `StorageRing`, and a white status line in plain text (“Up to 213 MB can be freed” / “Checking photos · 42 %” / “Photo access needed” / “All tidy”) → one `PrimaryButton` (“Scan my iPhone” before the first scan, “See what to clean” after) → any attention banner → two `StatTile`s (“Freed so far”, “Last scan”) → `ForecastCard` → “Biggest wins” with a “See all 11” link (the top three categories by size once results exist; every category, titled “What Tidykeep checks”, before the first scan or while photos are locked): **one card, one row per category** (36 pt `CategoryTile`, full title, one-line description or “Needs access · tap to allow”, last-known value, chevron). A list, not a tile grid, so it reads correctly wherever the fold falls. Then “Tools” (`ToolCard`s for Swipe and Vault) once results exist. Pull to refresh. At AX sizes the ring shows the free %, the pill becomes a rounded rectangle and the tagline hides.
 
 **Results (v4, the dashboard).** Inline title “Results”, Rescan in the bar. A `Radius.sheet` summary card: “UP TO / 213 MB / can be freed · 35 GB free of 494 GB”, the `StorageBar`, and the one-tap **Select recommended · 2.8 MB** `SecondaryButton` (toggles to “Clear recommended”; recommended = non-best similar shots + blurry photos; nothing is pre-selected, D9) with a `HintRow` saying nothing is removed until Review. Then three titled sections: “Photos & videos” (`CategoryCard` grid), “Contacts & calendar” (`CategoryCard` grid), “Tools” (`ToolCard`s for Swipe and Vault), then the DEBUG calibrate link. The SelectionBar is pinned to the bottom. Reached from Home; `finishCleanup()` lands here.
 
@@ -199,7 +199,7 @@ Each component has a `#Preview` showing all of its states, in light and dark.
 
 **Settings.** Reached from the gear on Home; inline title. Three `.card()` sections: **Access** (Photos, Contacts, Calendar rows with a status line in `success`/`warning`/`inkSecondary` and a Continue / Change action: first request through the system prompt, later ones open iOS Settings), a `HintRow` restating the privacy promise, **Data on this iPhone** (Clear scan cache with a confirmation, Reset freed total with a destructive confirmation, Show the welcome again), and **About** (version, purpose, privacy paragraph). No toggles: there is nothing to sync, no account, no analytics.
 
-**Onboarding.** Two screens. **Welcome** (`OnboardingHero.Welcome`: brand tile with category tiles popping in): title “Keep what matters”, three reasons in a card that describe the loop (Scan · Review · Private), button “Okay, let’s go”. **Set up access** (`AccessSetupPage`, `OnboardingHero.Access`: Photos, Contacts and Calendar tiles with a shield): a card with one row per permission (tile, name, one-line reason, then spinner → green check, or “Settings” if it was denied) and a single pinned **Continue** that walks through the three system prompts in order (Photos first). No “Allow” wording and no skip button: Apple's rule for screens shown before a system prompt. Once every prompt has been answered the primary button becomes **Start using Keeproll**. Nothing here blocks entry; anything skipped can be allowed later from Settings or from the category itself.
+**Onboarding.** Two screens. **Welcome** (`OnboardingHero.Welcome`: brand tile with category tiles popping in): title “Keep what matters”, three reasons in a card that describe the loop (Scan · Review · Private), button “Okay, let’s go”. **Set up access** (`AccessSetupPage`, `OnboardingHero.Access`: Photos, Contacts and Calendar tiles with a shield): a card with one row per permission (tile, name, one-line reason, then spinner → green check, or “Settings” if it was denied) and a single pinned **Continue** that walks through the three system prompts in order (Photos first). No “Allow” wording and no skip button: Apple's rule for screens shown before a system prompt. Once every prompt has been answered the primary button becomes **Start using Tidykeep**. Nothing here blocks entry; anything skipped can be allowed later from Settings or from the category itself.
 
 ## 10. Voice & copy
 

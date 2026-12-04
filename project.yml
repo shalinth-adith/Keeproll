@@ -1,4 +1,4 @@
-name: Keeproll
+name: Tidykeep
 options:
   bundleIdPrefix: me.adithyan.shalinth
   deploymentTarget:
@@ -19,16 +19,16 @@ settings:
     SWIFT_EMIT_LOC_STRINGS: YES
 
 targets:
-  Keeproll:
+  Tidykeep:
     type: application
     platform: iOS
     sources:
-      - path: Keeproll
+      - path: Tidykeep
       - path: Shared
     dependencies:
-      - target: KeeprollWidget
+      - target: TidykeepWidget
     entitlements:
-      path: Keeproll/Keeproll.entitlements
+      path: Tidykeep/Tidykeep.entitlements
       properties:
         com.apple.security.application-groups:
           - group.me.adithyan.shalinth.Sift
@@ -36,15 +36,15 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: me.adithyan.shalinth.Sift
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "5"
+        CURRENT_PROJECT_VERSION: "6"
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: accent
         CODE_SIGN_STYLE: Automatic
     info:
-      path: Keeproll/Info.plist
+      path: Tidykeep/Info.plist
       properties:
-        CFBundleDisplayName: Keeproll
+        CFBundleDisplayName: Tidykeep
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
@@ -54,20 +54,20 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UIApplicationSupportsIndirectInputEvents: true
-        NSPhotoLibraryUsageDescription: "Keeproll looks at the photos and videos on this iPhone to find duplicates, screenshots and large videos. Nothing is uploaded."
-        NSContactsUsageDescription: "Keeproll checks the contacts on this iPhone to find duplicates you can merge. Nothing is uploaded."
+        NSPhotoLibraryUsageDescription: "Tidykeep looks at the photos and videos on this iPhone to find duplicates, screenshots and large videos. Nothing is uploaded."
+        NSContactsUsageDescription: "Tidykeep checks the contacts on this iPhone to find duplicates you can merge. Nothing is uploaded."
         PHPhotoLibraryPreventAutomaticLimitedAccessAlert: true
-        NSCalendarsFullAccessUsageDescription: "Keeproll looks for duplicate events and events over a year old in your calendars on this iPhone. Nothing is uploaded, and nothing is removed until you confirm."
-        NSFaceIDUsageDescription: "Keeproll uses Face ID to unlock your private vault."
+        NSCalendarsFullAccessUsageDescription: "Tidykeep looks for duplicate events and events over a year old in your calendars on this iPhone. Nothing is uploaded, and nothing is removed until you confirm."
+        NSFaceIDUsageDescription: "Tidykeep uses Face ID to unlock your private vault."
 
-  KeeprollWidget:
+  TidykeepWidget:
     type: app-extension
     platform: iOS
     sources:
-      - path: KeeprollWidget
+      - path: TidykeepWidget
       - path: Shared
     entitlements:
-      path: KeeprollWidget/KeeprollWidget.entitlements
+      path: TidykeepWidget/TidykeepWidget.entitlements
       properties:
         com.apple.security.application-groups:
           - group.me.adithyan.shalinth.Sift
@@ -75,41 +75,41 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: me.adithyan.shalinth.Sift.Widget
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "5"
+        CURRENT_PROJECT_VERSION: "6"
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: accent
         SKIP_INSTALL: YES
     info:
-      path: KeeprollWidget/Info.plist
+      path: TidykeepWidget/Info.plist
       properties:
-        CFBundleDisplayName: Keeproll
+        CFBundleDisplayName: Tidykeep
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
 
-  KeeprollTests:
+  TidykeepTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - path: KeeprollTests
+      - path: TidykeepTests
     dependencies:
-      - target: Keeproll
+      - target: Tidykeep
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: me.adithyan.shalinth.SiftTests
         GENERATE_INFOPLIST_FILE: YES
-        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Keeproll.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Keeproll
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Tidykeep.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tidykeep
         BUNDLE_LOADER: $(TEST_HOST)
 
 schemes:
-  Keeproll:
+  Tidykeep:
     build:
       targets:
-        Keeproll: all
-        KeeprollTests: [test]
+        Tidykeep: all
+        TidykeepTests: [test]
     test:
       targets:
-        - KeeprollTests
+        - TidykeepTests
       gatherCoverageData: true

@@ -1,0 +1,27 @@
+Hello, and thank you for reviewing Tidykeep. Here is the information you asked for.
+
+1. SCREEN RECORDING
+Attached. Recorded on a physical [iPhone MODEL] running iOS [VERSION]. It starts with launching the app and shows the typical flow: setup, scan, choosing items, Review, and deletion. Tidykeep has no accounts, no login, no user-generated content that others can see, and no paid content or in-app purchases, so those flows do not exist.
+
+2. PURPOSE AND AUDIENCE
+Tidykeep helps iPhone owners free up storage. It is for anyone whose iPhone is filling up with repeated photos, old screenshots and large videos, and who does not want an app deleting things on its own. It finds similar, blurry and accidental photos, screenshots (including expired codes and tickets), large videos, photos saved from chat apps, Live Photos, duplicate contacts and old calendar events. The user chooses every item. Nothing is selected in advance, and nothing is removed until the user approves it on the Review screen.
+
+3. HOW TO USE THE MAIN FEATURES
+No login or sample files are needed. The device should have some photos, ideally a few similar shots and screenshots.
+- Open the app, tap "Okay, let's go", then "Continue", and allow Photos, Contacts and Calendar. The app still opens if any of these is declined.
+- Tap "Start using Tidykeep". The scan starts by itself.
+- Tap "See what to clean" and open a category, such as Similar Photos.
+- Select items, then tap "Review". Tap any item there to keep it.
+- Tap the red Delete button. For photos and videos, iOS then asks for confirmation, and they go to Recently Deleted for 30 days.
+- Contacts and calendar changes happen when approved on Review. A backup file is saved first and can be found in Settings > Backups.
+- Swipe to sort and the Private Vault (Face ID or passcode) are under Tools on the Home screen.
+- The privacy policy is in Settings > About.
+
+4. EXTERNAL SERVICES
+None. Tidykeep has no server, no third-party SDKs, no analytics, no advertising, no authentication or payment provider, and no external AI service. All analysis runs on the device with Apple frameworks such as Vision, PhotoKit, AVFoundation, Contacts and EventKit. The app makes no network requests. The privacy policy and support links open in the browser.
+
+5. REGIONAL DIFFERENCES
+The features and content are the same in every region where the app is available. The interface is in English, Hindi and Tamil, following the device language. The app is not offered in China mainland.
+
+6. REGULATED INDUSTRY OR PROTECTED MATERIAL
+Not applicable. Tidykeep is a storage utility. It does not operate in a regulated industry and includes no protected third-party material. It only shows the user's own photos, videos, contacts and events.

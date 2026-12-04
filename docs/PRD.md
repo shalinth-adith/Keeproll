@@ -1,6 +1,6 @@
-# Keeproll — Product Requirements Document
+# Tidykeep — Product Requirements Document
 
-> **Working name:** Keeproll (“keeproll through your library, keep what matters”). It can be renamed later: change `PRODUCT_NAME` in `project.yml` and the strings in `Localizable.xcstrings`.
+> **Working name:** Tidykeep (“tidykeep through your library, keep what matters”). It can be renamed later: change `PRODUCT_NAME` in `project.yml` and the strings in `Localizable.xcstrings`.
 > **Source brief:** *AppFactory — Build a Storage Cleaner iOS App* (App Builder Intern selection task). Reference app: Cleanup: Phone Storage Cleaner. **Do not copy its branding, artwork or text.**
 > **Status:** v1.0 · 2026-09-24 · Owner: Shalinth Adithyan
 
@@ -8,7 +8,7 @@
 
 ## 1. Summary
 
-Keeproll is an iPhone app that frees up storage safely. It finds duplicate and similar photos, screenshots, large videos and duplicate contacts, shows the user exactly what it found, and removes only what the user approves on a final review screen. Everything runs on the device. There is no account, network or paywall.
+Tidykeep is an iPhone app that frees up storage safely. It finds duplicate and similar photos, screenshots, large videos and duplicate contacts, shows the user exactly what it found, and removes only what the user approves on a final review screen. Everything runs on the device. There is no account, network or paywall.
 
 **Core loop:** **Scan → Review → Clean.** Every screen exists to make one of those three steps faster, more accurate or safer.
 
@@ -57,7 +57,7 @@ IDs are stable. Reference them in commits, tests and tasks (for example, `FR-SIM
 - **FR-PERM-2** Show a **pre-permission primer** for Photos that explains the reason, then trigger the system prompt (`PHPhotoLibrary.requestAuthorization(for: .readWrite)`).
 - **FR-PERM-3** Contacts primer: same pattern. Declining the system prompt is the way to skip it (Apple allows no skip button on a pre-prompt screen; see DECISIONS 2026-12-03). The app is fully usable without Contacts.
 - **FR-PERM-4 Denied:** the affected category card shows a locked state with an explanation and an **Open Settings** button (`UIApplication.openSettingsURLString`). Other categories keep working. Returning from Settings re-checks status (scenePhase `.active`).
-- **FR-PERM-5 Limited Photos access:** scan only the accessible assets. Show a persistent, dismissible banner: “Keeproll can see N photos you chose.” with **Add more photos** (`presentLimitedLibraryPicker`) and **Allow full access** (Settings). Set `PHPhotoLibraryPreventAutomaticLimitedAccessAlert = YES`.
+- **FR-PERM-5 Limited Photos access:** scan only the accessible assets. Show a persistent, dismissible banner: “Tidykeep can see N photos you chose.” with **Add more photos** (`presentLimitedLibraryPicker`) and **Allow full access** (Settings). Set `PHPhotoLibraryPreventAutomaticLimitedAccessAlert = YES`.
 - **FR-PERM-6 Limited Contacts access (iOS 18+):** treat it like limited Photos. Deduplicate within the visible set and explain that duplicates outside the selection can't be found.
 - **FR-PERM-7** The app never crashes or shows an empty, unexplained screen in any authorization state: `.notDetermined`, `.denied`, `.restricted`, `.limited` or `.authorized`.
 
@@ -102,13 +102,13 @@ IDs are stable. Reference them in commits, tests and tasks (for example, `FR-SIM
 - **FR-REV-1** The Review screen lists **exactly** what will be removed, grouped by category: thumbnails and counts for media, names and the action for contacts, plus the **total space freed**.
 - **FR-REV-2** The user can remove individual items from the Review screen.
 - **FR-REV-3** One primary button, “Delete 42 items · 3.1 GB”, which needs one clear tap (it is not hidden behind a swipe). iOS then shows its own system confirmation for photos; we don't try to suppress it.
-- **FR-REV-4** Copy on Review explains: *“Photos and videos go to Recently Deleted in the Photos app. The space returns once you empty it, or automatically after 30 days. Merged or deleted contacts are backed up in Keeproll first.”*
+- **FR-REV-4** Copy on Review explains: *“Photos and videos go to Recently Deleted in the Photos app. The space returns once you empty it, or automatically after 30 days. Merged or deleted contacts are backed up in Tidykeep first.”*
 - **FR-REV-5** If the user cancels the system prompt, **nothing** is deleted and the cart stays intact.
 - **FR-REV-6** Partial failures are reported item by item. The cart keeps the failed items.
 
 ### 5.8 Space-freed summary (`FR-SUM`), part of the core flow
 - **FR-SUM-1** After cleaning: the bytes freed (animated count-up), items removed per category, a Recently Deleted reminder with an **Open Photos** button, and a contacts backup share link if one applies.
-- **FR-SUM-2** Keep a running lifetime total (“Keeproll has freed 12.4 GB”) in local storage, shown on the dashboard.
+- **FR-SUM-2** Keep a running lifetime total (“Tidykeep has freed 12.4 GB”) in local storage, shown on the dashboard.
 
 ### 5.9 Smart categories (`FR-SMART`, bonus, added 2026-09-30)
 Two detectors no mainstream iOS cleaner ships, both fully on-device, both feeding the same cart and Review (D10). Nothing is pre-selected (D9); favourites are never suggested.
@@ -166,7 +166,7 @@ Priority order, chosen for demo value relative to cost and how much already-buil
 ## 7. Non-functional requirements
 
 - **Platform:** iPhone, **iOS 17.0+**, portrait. Built with Xcode 27 and Swift 6.
-- **Privacy:** no network entitlement is used, and the code has no `URLSession` or analytics/crash SDKs. Keeproll never sends photos or contacts anywhere (app data, including the vault, is in iPhone backups). Logs never contain names, phone numbers, emails or image content.
+- **Privacy:** no network entitlement is used, and the code has no `URLSession` or analytics/crash SDKs. Tidykeep never sends photos or contacts anywhere (app data, including the vault, is in iPhone backups). Logs never contain names, phone numbers, emails or image content.
 - **Performance:** see §4. The scan is cancellable, resumes from the cache and pauses cleanly when the app goes to the background.
 - **Accessibility:** Dynamic Type up to AX5, full VoiceOver labels, 44 pt touch targets, Reduce Motion honoured, and colour is never the only signal.
 - **Localization:** English only for v1, but every string goes through `Localizable.xcstrings`.
@@ -207,4 +207,4 @@ Build one thin vertical slice first (Screenshots → Cart → Review → Delete)
 
 1. ~~Is a paid Apple Developer account available?~~ **Yes (confirmed 2026-09-24)**, so TestFlight (B3) is in scope.
 2. The exact date the brief was received. The plan assumes 2026-09-24.
-3. Is the name “Keeproll” approved?
+3. Is the name “Tidykeep” approved?

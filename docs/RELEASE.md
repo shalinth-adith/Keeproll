@@ -5,7 +5,7 @@ One small update every two to three weeks for the first quarter after launch. Ap
 ## Per release
 
 1. Bump `CURRENT_PROJECT_VERSION` in `project.yml` (both targets); bump `MARKETING_VERSION` for user-visible changes.
-2. Add a `WhatsNew.releases` entry for the new build (`Keeproll/Services/Growth/WhatsNew.swift`). Builds without an entry show no sheet.
+2. Add a `WhatsNew.releases` entry for the new build (`Tidykeep/Services/Growth/WhatsNew.swift`). Builds without an entry show no sheet.
 3. New strings: build once in Xcode to sync the catalog, or `xcodebuild -exportLocalizations` / `-importLocalizations`; then add `hi` and `ta` rows to `scripts/l10n/translations_*.py` and run `python3 scripts/l10n/apply.py` (it reports anything missing and any placeholder mismatch).
 4. `xcodegen generate`, build with zero warnings, run the tests, run the grep gates (CLAUDE.md §2).
 5. Regenerate store screenshots if a screen changed: capture on the Pro Max simulator into `store/screenshots/raw/`, then `swift scripts/make_store_screenshots.swift`.

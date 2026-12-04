@@ -1,11 +1,11 @@
-# Keeproll — iPhone test checklist (build 5)
+# Tidykeep — iPhone test checklist (build 6)
 
 About 30–40 minutes. Tick each box; write anything odd in the Notes column, with a screenshot if you can.
 
 **Before you start**
 - [ ] Your photos are backed up (iCloud Photos on, or a recent backup). Deletion in this test is real; Recently Deleted keeps photos for 30 days.
 - [ ] Phone plugged in to the Mac. In Xcode, pick your iPhone as the destination and press Run (Release-like: Product › Scheme › Edit Scheme › Run › Build Configuration › Release).
-- [ ] Delete any older Keeproll from the phone first, so onboarding runs fresh.
+- [ ] Delete any older Tidykeep from the phone first, so onboarding runs fresh.
 
 **Make some test material (5 minutes).** Use these for every deletion test, never your real photos.
 - [ ] 3 bursts of the same scene (hold the shutter, or take 4 quick shots each)
@@ -66,7 +66,7 @@ About 30–40 minutes. Tick each box; write anything odd in the Notes column, wi
 |---|---|---|---|
 | 4.1 | Private Vault: first open waits for **Unlock**; Face ID works; add 2 test photos. | | |
 | 4.2 | Leave the app and come back: the vault is locked again; app switcher hides its contents. | | |
-| 4.3 | Add the Keeproll widget to the Home Screen: shows free space. | | |
+| 4.3 | Add the Tidykeep widget to the Home Screen: shows free space. | | |
 | 4.4 | Dark mode (Control Centre): Home, Results and Review look right. | | |
 | 4.5 | Settings › Accessibility › Larger Text, max size: Home and Review still usable. | | |
 | 4.6 | Phone language Hindi or Tamil (optional): no English left on Home and Review. | | |
@@ -77,4 +77,4 @@ About 30–40 minutes. Tick each box; write anything odd in the Notes column, wi
 
 ## When you're done
 
-Send back: the ticked list, the numbers from 1.2, 1.3 and 1.5, and screenshots of anything that failed. Then: archive build 5 → TestFlight → submit.
+Send back: the ticked list, the numbers from 1.2, 1.3 and 1.5, and screenshots of anything that failed. Then: archive build 6 → TestFlight → submit.

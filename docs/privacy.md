@@ -1,28 +1,28 @@
 ---
-title: Keeproll Privacy Policy
+title: Tidykeep Privacy Policy
 ---
 
-# Keeproll Privacy Policy
+# Tidykeep Privacy Policy
 
 **Last updated: 4 December 2026**
 
-Keeproll is an iPhone app that helps you free up storage. This policy is short because the app is simple: **Keeproll does not collect, transmit or share any personal data. What it reads and saves stays on your iPhone.**
+Tidykeep is an iPhone app that helps you free up storage. This policy is short because the app is simple: **Tidykeep does not collect, transmit or share any personal data. What it reads and saves stays on your iPhone.**
 
-## What Keeproll reads, and why
+## What Tidykeep reads, and why
 
-With your permission, Keeproll reads information on your iPhone to do its job:
+With your permission, Tidykeep reads information on your iPhone to do its job:
 
 - **Photos and videos**, to find similar shots, screenshots, blurry photos, accidental shots (pocket shots, a finger over the lens), large videos, Live Photos and photos saved from chat apps; to read the text of screenshots so it can tell when a code or pass has expired; and, for Smart Trim, to look at small frames of your videos and measure how loud each second is, to find long dark and silent stretches. Text and sound are read on the device, used once, and never stored.
 - **Contacts**, to find duplicates and show you a merged preview.
 - **Calendar**, to find duplicate events and events over a year old.
 
-Everything is processed on your iPhone. Keeproll has no network access of any kind: no account, no server, no analytics, no advertising, and no crash reporting service.
+Everything is processed on your iPhone. Tidykeep has no network access of any kind: no account, no server, no analytics, no advertising, and no crash reporting service.
 
-## What Keeproll adds to your library
+## What Tidykeep adds to your library
 
 Only when you ask: a smaller copy when you compress a video, a still when you convert a Live Photo, and a shorter copy when you trim a video with Smart Trim. Each new copy keeps the original's date and place. The original is never removed here; it only goes to Review, where you decide.
 
-## What Keeproll stores
+## What Tidykeep stores
 
 Only on your iPhone, in the app's own storage:
 
@@ -36,16 +36,16 @@ Like all app data, this storage is included in your iCloud or computer backups o
 
 Deleting the app deletes all of it.
 
-## What Keeproll deletes
+## What Tidykeep deletes
 
 Nothing, until you approve it on the Review screen.
 
 - **Photos and videos:** iOS then asks you to confirm, and they go to Recently Deleted in the Photos app for 30 days.
-- **Contacts and calendar events:** these change as soon as you approve them, and have no Recently Deleted. Keeproll saves a backup file first.
+- **Contacts and calendar events:** these change as soon as you approve them, and have no Recently Deleted. Tidykeep saves a backup file first.
 
 ## Children
 
-Keeproll is rated 4+ and collects no data from anyone.
+Tidykeep is rated 4+ and collects no data from anyone.
 
 ## Changes
 

@@ -1,4 +1,4 @@
-# Keeproll — QA and Security Report, build 5 candidate
+# Tidykeep — QA and Security Report, build 5 candidate
 
 **Build:** 1.0 (4) plus Accidental Shots and Smart Trim, commit `0e6f5cc` · **Date:** 18 Oct 2026 · **Devices:** iPhone 17 Pro simulator (iOS 26); Release build compiled for device.
 
@@ -108,7 +108,7 @@ But both detectors have look-alikes that real photos will hit. Smart Trim can al
 
 ## Passed
 
-- **Release build:** no DEBUG fixtures, launch arguments or dev-only marker strings. No test images or videos bundled. The app target only includes `Keeproll/` and `Shared/`.
+- **Release build:** no DEBUG fixtures, launch arguments or dev-only marker strings. No test images or videos bundled. The app target only includes `Tidykeep/` and `Shared/`.
 - **Tests:** 135 pass, 25 of them for the new features.
 - **Privacy gates:**
   - No network code.
@@ -163,7 +163,7 @@ All 15 findings are fixed. "Simulator" means it was checked on screen or in the 
 | A4 | Fixed, simulator and test | Blank requires grey. The colour swatch is no longer flagged. |
 | U1 | Fixed | At large text sizes the selection bar is one line ("3 · 2.3 MB"), capped at the first accessibility size. |
 | U2 | Fixed | Pull to refresh on Accidental Shots and Smart Trim. |
-| S1 | Fixed | The privacy policy lists brightness and trim data, trimmed videos, and the copies Keeproll adds to the library. |
+| S1 | Fixed | The privacy policy lists brightness and trim data, trimmed videos, and the copies Tidykeep adds to the library. |
 
 **Also fixed during verification:**
 - **Pending row:** in a lazy stack it reused the Trim card it replaced, because both had the same asset id. It now uses a plain stack with distinct row ids.
